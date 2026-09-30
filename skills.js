@@ -10,7 +10,7 @@
   ['普通话','Mandarin','languages.svg','#c4d2cc','中'],['英语','English','languages.svg','#c4d2cc','EN']
  ];
  const copy={
-  zh:{title:'所长与工具',intro:'让想法落地，也让好奇心有处可去。',hint:'点击图标，认识一项所长；点击箱子，收起或再次展开。',open:'打开工具箱',close:'收起工具箱',idle:'每一件工具，都是探索世界的另一种方式。',selected:'正在探索',count:'15 件工具 · 不止一种可能'},
+  zh:{title:'技能与工具',intro:'让想法落地，也让好奇心有处可去。',hint:'点击图标，认识一项所长；点击箱子，收起或再次展开。',open:'打开工具箱',close:'收起工具箱',idle:'每一件工具，都是探索世界的另一种方式。',selected:'正在探索',count:'15 件工具 · 不止一种可能'},
   en:{title:'Skills & tools',intro:'Ways to bring ideas to life. Room to stay curious.',hint:'Select an icon to discover a skill. Tap the box to gather or unfold.',open:'Open the toolbox',close:'Close the toolbox',idle:'Every tool is another way to explore the world.',selected:'IN THE TOOLBOX',count:'15 TOOLS · MANY POSSIBILITIES'}
  };
  const section=document.createElement('section');section.id='skills';section.className='skills-section container';section.setAttribute('aria-labelledby','skills-title');
