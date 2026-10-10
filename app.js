@@ -47,7 +47,7 @@ function renderLifePhotos(){
  grid.querySelectorAll('[data-travel-photo]').forEach(n=>n.remove());
  (data.lifePhotos||[]).forEach((photo,index)=>{
   const figure=element('figure','postcard');figure.dataset.travelPhoto='';
-  const img=element('img');img.src=photo.src;img.alt=text(photo.alt);img.loading='lazy';
+  const img=element('img');img.width=photo.width||1600;img.height=photo.height||1067;img.src=photo.src;img.alt=text(photo.alt);img.loading='lazy';
   const caption=element('figcaption');
   caption.append(element('small','','A MOMENT AWAY'),element('span','',text(photo.caption)),element('small','',photo.location));
   figure.append(img,element('span','figure-number','FIG. '+String(index+2).padStart(3,'0')),caption);

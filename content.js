@@ -303,11 +303,11 @@ window.SITE_CONTENT = {
     }
   ],
   "lifePhotos": [
-      {"src":"assets/travel/horseshoe-bend.webp","alt":{"zh":"马蹄湾的红色岩壁与河流，刘一骏坐在前景岩石上","en":"Yijun Liu overlooking the river and red cliffs at Horseshoe Bend"},"caption":{"zh":"河流在这里转身","en":"Where the river turns"},"location":"HORSESHOE BEND · ARIZONA"},
-      {"src":"assets/travel/las-vegas.webp","alt":{"zh":"暮色中的拉斯维加斯街道，霓虹灯逐渐亮起","en":"Neon lights along a Las Vegas street at dusk"},"caption":{"zh":"暮色里，霓虹初醒","en":"Neon wakes at dusk"},"location":"LAS VEGAS · NEVADA"},
-      {"src":"assets/travel/yosemite.webp","alt":{"zh":"优胜美地山谷中的花岗岩峭壁、森林与远处积雪","en":"Granite cliffs, forest, and distant snow in Yosemite Valley"},"caption":{"zh":"群山把喧嚣留在远处","en":"Where the world grows quiet"},"location":"YOSEMITE · CALIFORNIA"},
-      {"src":"assets/travel/oahu.webp","alt":{"zh":"欧胡岛海边的层叠云幕、暮光与浪花","en":"Clouds, fading light, and rolling waves on the shore of Oahu"},"caption":{"zh":"暮光落进太平洋","en":"Twilight meets the Pacific"},"location":"OʻAHU · HAWAIʻI"},
-      {"src":"assets/travel/clearwater.webp","alt":{"zh":"Clearwater 海边的栈桥剪影与粉紫橙色晚霞","en":"A pier silhouetted against pink, purple, and orange sunset skies at Clearwater"},"caption":{"zh":"晚霞在海面停留","en":"The sunset lingers on the water"},"location":"CLEARWATER · FLORIDA"}
+      {"src":"assets/travel/horseshoe-bend.webp","width":1600,"height":1067,"alt":{"zh":"马蹄湾的红色岩壁与河流，刘一骏坐在前景岩石上","en":"Yijun Liu overlooking the river and red cliffs at Horseshoe Bend"},"caption":{"zh":"河流在这里转身","en":"Where the river turns"},"location":"HORSESHOE BEND · ARIZONA"},
+      {"src":"assets/travel/las-vegas.webp","width":1600,"height":1067,"alt":{"zh":"暮色中的拉斯维加斯街道，霓虹灯逐渐亮起","en":"Neon lights along a Las Vegas street at dusk"},"caption":{"zh":"暮色里，霓虹初醒","en":"Neon wakes at dusk"},"location":"LAS VEGAS · NEVADA"},
+      {"src":"assets/travel/yosemite.webp","width":1600,"height":1067,"alt":{"zh":"优胜美地山谷中的花岗岩峭壁、森林与远处积雪","en":"Granite cliffs, forest, and distant snow in Yosemite Valley"},"caption":{"zh":"群山把喧嚣留在远处","en":"Where the world grows quiet"},"location":"YOSEMITE · CALIFORNIA"},
+      {"src":"assets/travel/oahu.webp","width":1264,"height":843,"alt":{"zh":"欧胡岛海边的层叠云幕、暮光与浪花","en":"Clouds, fading light, and rolling waves on the shore of Oahu"},"caption":{"zh":"暮光落进太平洋","en":"Twilight meets the Pacific"},"location":"OʻAHU · HAWAIʻI"},
+      {"src":"assets/travel/clearwater.webp","width":1599,"height":1066,"alt":{"zh":"Clearwater 海边的栈桥剪影与粉紫橙色晚霞","en":"A pier silhouetted against pink, purple, and orange sunset skies at Clearwater"},"caption":{"zh":"晚霞在海面停留","en":"The sunset lingers on the water"},"location":"CLEARWATER · FLORIDA"}
   ],
   "sections": []
 };
