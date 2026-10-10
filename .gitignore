@@ -17,3 +17,5 @@ boundary-check.cjs
 places-check.cjs
 region-check.cjs
 flag-check.cjs
+navigation-check.cjs
+region-label-check.cjs

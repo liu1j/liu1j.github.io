@@ -38,17 +38,34 @@
  const backButton=q('.travel-back'),worldButton=q('.travel-world'),pauseButton=q('.travel-pause'),list=q('.travel-place-list');
  const regionSwitcher=q('.travel-region-switcher'),regionSelect=q('#travel-region-select');
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
- const state={scene:'globe',country:null,region:null,city:null,paused:false};
+ const state={scene:'globe',worldScene:'globe',country:null,region:null,city:null,paused:false};
  let ready=false,initPromise=null,visible=false,width=1,height=1,dpr=1,unit=1;
  let world,detail,land,borders,regions=[],projection,graticule,rotation=[-108,-23,0],globeZoom=1;
  let camera={center:[0,15],scale:1},frame=0,lastTime=0,animation=null,hitPoints=[],resumeAt=0;
  const mapCaches=new Map();
- const pointers=new Map();let gesture=null;
+ const regionLabelAnchors=new Map();
+ const regionLabelContext=document.createElement('canvas').getContext('2d');
+ const pointers=new Map();let gesture=null,canvasTap=null;
  const countryFeature=c=>detail?.find(f=>Number(f.id)===Number(c.id));
  const regionFeature=id=>regions.find(r=>r.country===state.country&&String(r.id)===String(id));
  const regionData=(country,id)=>data.regions.find(r=>r.country===country&&r.id===String(id))||{name:{zh:regions.find(r=>r.country===country&&String(r.id)===String(id))?.properties.name||id,en:regions.find(r=>r.country===country&&String(r.id)===String(id))?.properties.name||id}};
  const countryCities=code=>data.cities.filter(c=>c.country===code);
  const visitedRegions=code=>[...new Set(countryCities(code).map(c=>c.region).filter(Boolean))];
+ function regionLabelAnchor(feature){
+  const key=`${feature.country}:${feature.id}`;if(regionLabelAnchors.has(key))return regionLabelAnchors.get(key);
+  const centroid=d3.geoCentroid(feature),candidates=[centroid,feature.properties.centroid,feature.properties.center,...countryCities(feature.country).filter(city=>city.region===String(feature.id)).map(city=>city.coordinates)];
+  let anchor=candidates.find(p=>p?.every(Number.isFinite)&&d3.geoContains(feature,p));
+  // Concave/coastal regions and island groups can have an offshore centroid.
+  // Pick a real interior point once, not a new location on every zoom frame.
+  if(!anchor){
+   const bounds=d3.geoBounds(feature);let nearest=Infinity;
+   for(let i=1;i<20;i++)for(let j=1;j<20;j++){
+    const p=[bounds[0][0]+(bounds[1][0]-bounds[0][0])*i/20,bounds[0][1]+(bounds[1][1]-bounds[0][1])*j/20],distance=d3.geoDistance(p,centroid);
+    if(distance<nearest&&d3.geoContains(feature,p)){anchor=p;nearest=distance}
+   }
+  }
+  anchor=anchor||centroid;regionLabelAnchors.set(key,anchor);return anchor;
+ }
  function button(label,action,small){const b=document.createElement('button');b.type='button';const s=document.createElement('span');s.textContent=label;b.append(s);if(small){const sub=document.createElement('small');if(small==='↗'||small==='●'){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('width','12');svg.setAttribute('height','12');svg.setAttribute('aria-hidden','true');const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d',small==='↗'?'M5 19 19 5M5 5h14v14':'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8');path.setAttribute('fill',small==='↗'?'none':'currentColor');path.setAttribute('stroke','currentColor');path.setAttribute('stroke-width','1.5');svg.append(path);sub.append(svg)}else{sub.textContent=small}b.append(sub)}b.addEventListener('click',action);return b}
  function countryButton(country){
   const b=button(name(country),()=>selectCountry(country),copy[lang()].cityCount(countryCities(country.code).length));
@@ -66,8 +83,8 @@
   section.querySelectorAll('[data-travel-copy]').forEach(e=>e.textContent=c[e.dataset.travelCopy]);
   document.querySelector('[data-travel-nav]').textContent=c.nav;
   canvas.setAttribute('aria-label',`${c.title}. ${state.scene==='globe'?c.drag:c.pan}. ${c.keys}`);
-  q('.travel-stage-hint').textContent=state.scene==='globe'?c.drag:c.pan;
-  stage.classList.toggle('is-globe',state.scene==='globe');canvas.dataset.scene=state.scene;canvas.dataset.country=state.country||'';canvas.dataset.region=state.region||'';
+  q('.travel-stage-hint').textContent=state.scene==='globe'?c.drag:country?.hierarchy&&!state.region?(lang()==='zh'?'点击已到访省／州进入 · 点击未到访地区返回':'Tap visited regions to explore · Unvisited regions to go back'):state.country?(lang()==='zh'?'拖动平移 · 双指缩放 · 点击空白处返回':'Drag to pan · Pinch to zoom · Tap blank map to go back'):c.pan;
+  stage.classList.toggle('is-globe',state.scene==='globe');canvas.dataset.scene=state.scene;canvas.dataset.country=state.country||'';canvas.dataset.region=state.region||'';canvas.dataset.city=state.city||'';
   backButton.hidden=!state.country;backButton.querySelector('span').textContent=c.back;
   worldButton.querySelector('span').textContent=state.scene==='globe'?c.map:c.globe;
   const rotationPaused=state.paused||reduce.matches;
@@ -93,12 +110,12 @@
    countries.forEach(place=>list.append(countryButton(place)));
   }else if(country.hierarchy&&!state.region){
    q('.travel-level').textContent=c.regions;q('.travel-side-title').textContent=name(country);
-   q('.travel-summary').textContent=c.regionHint;
+   q('.travel-summary').textContent=lang()==='zh'?'点击已到访省／州的地图区域或名称查看足迹；点击未到访地区返回上一级。':'Select a visited province/state on the map or by name to explore. Tap an unvisited region to go back.';
    visitedRegions(country.code).forEach(id=>list.append(button(name(regionData(country.code,id)),()=>selectRegion(id),c.cityCount(countryCities(country.code).filter(city=>city.region===id).length))));
   }else{
    q('.travel-level').textContent=c.cities;q('.travel-side-title').textContent=state.region?name(regionData(country.code,state.region)):name(country);
-   q('.travel-summary').textContent=c.cityHint;
-   countryCities(country.code).filter(city=>!state.region||city.region===state.region).forEach(place=>{const b=button(name(place),()=>selectCity(place),state.city===place.id?'●':'↗');b.setAttribute('aria-current',String(state.city===place.id));list.append(b)});
+   q('.travel-summary').textContent=lang()==='zh'?'点击地点查看足迹；再次点击已选地点，或点击地图空白处，返回上一级。':'Select a place to zoom in. Select it again, or tap blank map space, to go back.';
+   countryCities(country.code).filter(city=>!state.region||city.region===state.region).forEach(place=>{const b=button(name(place),()=>selectCity(place),state.city===place.id?'●':'↗');b.setAttribute('aria-current',String(state.city===place.id));b.setAttribute('aria-pressed',String(state.city===place.id));list.append(b)});
   }
   q('.travel-legend span').textContent=c.visited;
   if(!ready)q('.travel-loading').textContent=c.loading;
@@ -161,7 +178,7 @@
   const key=country?.code||'world';if(mapCaches.has(key))return mapCaches.get(key);
   const anchor=country?.center[0]||0,p=d3.geoMercator().rotate([-anchor,0]).translate([0,0]).scale(1).precision(.00003),path=d3.geoPath(p);
   const compile=f=>new Path2D(path(f)||'');
-  const cached={anchor,grid:compile(graticule),countries:detail.map(f=>({id:Number(f.id),shape:compile(f)})),regions:country?.hierarchy?regions.filter(f=>f.country===country.code).map(f=>({id:String(f.id),shape:compile(f)})):[]};
+  const cached={anchor,projection:p,grid:compile(graticule),countries:detail.map(f=>({id:Number(f.id),shape:compile(f)})),regions:country?.hierarchy?regions.filter(f=>f.country===country.code).map(f=>({id:String(f.id),shape:compile(f)})):[]};
   mapCaches.set(key,cached);return cached;
  }
  function fillCached(shape,fill,stroke,line=.6){if(fill){ctx.fillStyle=fill;ctx.fill(shape)}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=line/camera.scale;ctx.stroke(shape)}}
@@ -203,7 +220,7 @@
   if(!ready||state.scene==='globe'){markers.replaceChildren();hitPoints=[];return}
   projection=mapProjection();const c=countryByCode.get(state.country);let points=[];
   if(c?.hierarchy&&!state.region){
-   visitedRegions(c.code).forEach(id=>{const f=regionFeature(id);if(!f)return;points.push({type:'region',id,name:name(regionData(c.code,id)),coordinates:f.properties.center||f.properties.centroid||d3.geoCentroid(f)})});
+   visitedRegions(c.code).forEach(id=>{const f=regionFeature(id);if(!f)return;points.push({type:'region',id,name:name(regionData(c.code,id)),coordinates:regionLabelAnchor(f)})});
   }
   if(state.country){
    data.cities.forEach(city=>{
@@ -220,6 +237,7 @@
   points.filter(point=>pointVisible(point.coordinates)).forEach(point=>{
    const xy=projection(point.coordinates),b=document.createElement('button');b.type='button';b.className='travel-pin'+(point.type==='region'?' region-pin':'');
    b.style.left=xy[0]+'px';b.style.top=xy[1]+'px';b.setAttribute('aria-label',point.name);b.dataset.place=point.id;
+   if(point.type==='city'){const active=point.id===state.city;b.setAttribute('aria-current',String(active));b.setAttribute('aria-pressed',String(active));if(active)b.title=lang()==='zh'?'再次点击返回上一级':'Select again to go back'}
    const dot=document.createElement('span');dot.className='pin-dot';b.append(dot);
    // Neighboring countries keep clickable coordinates, but no visual city label.
    let label=null;
@@ -230,29 +248,51 @@
   });
   // Batch DOM measurements, then place every label without covering a neighboring coordinate.
   const labeledItems=pinItems.filter(item=>item.label);
+  const regionalCache=c?.hierarchy&&mapCaches.get(c.code),regionalCenter=regionalCache?.projection(camera.center),regionShapes=new Map(regionalCache?regionalCache.regions.map(f=>[f.id,f.shape]):[]);
+  const insideRegion=(id,x,y)=>regionalCenter&&regionLabelContext.isPointInPath(regionShapes.get(id),regionalCenter[0]+(x-width/2)/camera.scale,regionalCenter[1]+(y-height/2)/camera.scale);
   labeledItems.forEach(item=>{item.labelWidth=item.label.offsetWidth;item.labelHeight=item.label.offsetHeight});
+  // Reserve nearby space for the smallest/densest regions first. Larger regions
+  // can accommodate a small local adjustment without sending names across a map.
+  labeledItems.forEach(item=>{item.density=pinItems.filter(p=>p!==item&&Math.hypot(p.xy[0]-item.xy[0],p.xy[1]-item.xy[1])<45*unit).length});
+  labeledItems.sort((a,b)=>a.point.type==='region'&&b.point.type==='region'?b.density-a.density||a.labelWidth-b.labelWidth:0);
   labeledItems.forEach(({point,xy,b,label,labelWidth,labelHeight})=>{
    let position=null;
-   for(let ring=0;ring<8&&!position;ring++){
-    for(const y of [12+ring*(labelHeight+6),-labelHeight-12-ring*(labelHeight+6)]){
-     for(const offset of [0,labelWidth*.65+10,-labelWidth*.65-10,labelWidth*1.3+20,-labelWidth*1.3-20]){
-      const x=Math.max(-xy[0]+labelWidth/2+5,Math.min(offset,width-xy[0]-labelWidth/2-5));
-      const rect={left:xy[0]+x-labelWidth/2,right:xy[0]+x+labelWidth/2,top:xy[1]+y,bottom:xy[1]+y+labelHeight};
-      const overlapsLabel=placed.some(r=>rect.left<r.right+4&&rect.right>r.left-4&&rect.top<r.bottom+3&&rect.bottom>r.top-3);
-      const overlapsPoint=pinItems.some(p=>p.point.id!==point.id&&p.xy[0]>rect.left-7&&p.xy[0]<rect.right+7&&p.xy[1]>rect.top-7&&p.xy[1]<rect.bottom+7);
-      if(rect.bottom<height-42&&rect.top>5&&!overlapsLabel&&!overlapsPoint){position={x,y,rect};break}
-     }
-     if(position)break;
+   const isRegion=point.type==='region',candidates=[];
+   if(isRegion){
+    candidates.push({x:0,y:-labelHeight/2});
+    for(const gap of [5,13,23,35].map(n=>n*unit)){
+     const side=labelWidth/2+gap,top=-labelHeight-gap,bottom=gap;
+     candidates.push({x:0,y:top},{x:0,y:bottom},{x:side,y:-labelHeight/2},{x:-side,y:-labelHeight/2},
+      {x:side*.7,y:top},{x:-side*.7,y:top},{x:side*.7,y:bottom},{x:-side*.7,y:bottom});
     }
+    // Prefer names whose centers remain inside their actual province/state.
+    // Native cached paths keep this cheap enough for smooth zoom frames.
+    candidates.forEach(p=>{const x=Math.max(-xy[0]+labelWidth/2+5,Math.min(p.x,width-xy[0]-labelWidth/2-5));p.outside=!insideRegion(point.id,xy[0]+x,xy[1]+p.y+labelHeight/2)});
+    candidates.sort((a,b)=>Number(a.outside)-Number(b.outside)||Math.hypot(a.x,a.y+labelHeight/2)-Math.hypot(b.x,b.y+labelHeight/2));
+   }else{
+    for(let ring=0;ring<8;ring++)for(const y of [12+ring*(labelHeight+6),-labelHeight-12-ring*(labelHeight+6)])for(const x of [0,labelWidth*.65+10,-labelWidth*.65-10,labelWidth*1.3+20,-labelWidth*1.3-20])candidates.push({x,y});
+   }
+   for(const candidate of candidates){
+    const x=Math.max(-xy[0]+labelWidth/2+5,Math.min(candidate.x,width-xy[0]-labelWidth/2-5)),y=candidate.y;
+    const rect={left:xy[0]+x-labelWidth/2,right:xy[0]+x+labelWidth/2,top:xy[1]+y,bottom:xy[1]+y+labelHeight};
+    const gap=isRegion?2:4,gapY=isRegion?2:3,pointGap=isRegion?3:7;
+    const overlapsLabel=placed.some(r=>rect.left<r.right+gap&&rect.right>r.left-gap&&rect.top<r.bottom+gapY&&rect.bottom>r.top-gapY);
+    const overlapsPoint=pinItems.some(p=>p.point.id!==point.id&&p.xy[0]>rect.left-pointGap&&p.xy[0]<rect.right+pointGap&&p.xy[1]>rect.top-pointGap&&p.xy[1]<rect.bottom+pointGap);
+    const tooFar=isRegion&&Math.hypot(x,y+labelHeight/2)>(width<400?58:68)*unit;
+    if(rect.bottom<height-42&&rect.top>5&&!overlapsLabel&&!overlapsPoint&&!tooFar){position={x,y,rect};break}
    }
    if(!position){
     // A dense small-screen view must not stack unreadable labels. Keep every
     // point accessible; its name appears on hover/focus or after selecting it.
     b.classList.add('is-unlabeled');
-    const x=Math.max(-xy[0]+labelWidth/2+5,Math.min(0,width-xy[0]-labelWidth/2-5));position={x,y:Math.max(5-xy[1],Math.min(12,height-44-xy[1]-labelHeight))};
+    const x=Math.max(-xy[0]+labelWidth/2+5,Math.min(0,width-xy[0]-labelWidth/2-5));position={x,y:Math.max(5-xy[1],Math.min(isRegion?-labelHeight/2:12,height-44-xy[1]-labelHeight))};
    }
-   const {x,y,rect}=position;if(rect)placed.push(rect);label.style.top=(y+4)+'px';label.style.left=`calc(50% + ${x}px)`;
-   if(x||Math.abs(y)>20){const line=document.createElementNS('http://www.w3.org/2000/svg','line');line.setAttribute('x1',xy[0]);line.setAttribute('y1',xy[1]);line.setAttribute('x2',xy[0]+x);line.setAttribute('y2',xy[1]+(y<0?y+labelHeight:y));leaders.append(line)}
+   const {x,y,rect}=position;if(rect)placed.push(rect);label.style.top=(y+b.offsetHeight/2)+'px';label.style.left=`calc(50% + ${x}px)`;
+   const centered=isRegion&&Math.abs(x)<1&&Math.abs(y+labelHeight/2)<1;b.classList.toggle('is-centered',centered);
+   if(rect&&!centered&&(x||Math.abs(y)>20||isRegion)){
+    const line=document.createElementNS('http://www.w3.org/2000/svg','line');line.setAttribute('x1',xy[0]);line.setAttribute('y1',xy[1]);
+    line.setAttribute('x2',Math.max(rect.left,Math.min(xy[0],rect.right)));line.setAttribute('y2',Math.max(rect.top,Math.min(xy[1],rect.bottom)));leaders.append(line);
+   }
   });
  }
  function cancelAnimation(){if(animation){const old=animation;animation=null;old.resolve(false)}}
@@ -277,6 +317,7 @@
  }
  async function selectCountry(c){
   await init();if(!ready)return;
+  if(!state.country)state.worldScene=state.scene;
   state.country=c.code;state.region=null;state.city=null;tooltip.hidden=true;renderUI();
   if(state.scene==='globe'){
    const old=[...rotation],delta=((-c.center[0]-old[0]+540)%360)-180,oldZoom=globeZoom;
@@ -290,18 +331,22 @@
  }
  async function selectCity(city){
   if(!ready)return;
+  if(state.city===city.id)return back();
+  if(!state.country)state.worldScene=state.scene;
+  tooltip.hidden=true;
   state.country=city.country;state.region=countryByCode.get(city.country)?.hierarchy?city.region||null:null;state.city=city.id;
   if(state.scene==='globe'){camera=worldCamera();changeScene('map')}
   renderUI();await zoomTo(currentCamera());renderUI();
  }
  async function goWorld(scene='globe'){
-  await init();if(!ready)return;cancelAnimation();state.country=null;state.region=null;state.city=null;tooltip.hidden=true;
+  await init();if(!ready)return;cancelAnimation();state.worldScene=scene;state.country=null;state.region=null;state.city=null;tooltip.hidden=true;
   if(scene==='globe'){globeZoom=1;resumeAt=performance.now();changeScene('globe');requestFrame()}
   else{if(state.scene==='globe'){camera=worldCamera();changeScene('map')}renderUI();await zoomTo(worldCamera())}
   renderUI();
  }
  async function back(){
-  if(state.city)state.city=null;else if(state.region)state.region=null;else{return goWorld('globe')}
+  if(!ready||!state.country)return;tooltip.hidden=true;
+  if(state.city)state.city=null;else if(state.region)state.region=null;else{return goWorld(state.worldScene)}
   renderUI();await zoomTo(currentCamera());renderUI();
  }
  function zoomBy(factor){if(!ready)return;cancelAnimation();if(state.scene==='globe'){globeZoom=Math.max(.7,Math.min(1.45,globeZoom*factor));draw()}else{camera.scale=Math.max(worldCamera().scale*.7,Math.min(16000*unit,camera.scale*factor));draw();updateMarkers()}}
@@ -314,12 +359,15 @@
   return regions.find(f=>f.country===state.country&&visited.includes(String(f.id))&&d3.geoContains(f,ll))||null;
  }
  function mapClick(xy){
+  // Visited region polygons enter/switch regions at every map level.
+  // Unvisited regions and other blank space fall through to one-level back.
   const region=hitRegion(xy);
   if(region&&String(region.id)!==state.region)return selectRegion(String(region.id));
-  const c=hitCountry(xy);if(c&&c.code!==state.country)selectCountry(c);
+  const c=hitCountry(xy);if(c&&c.code!==state.country)return selectCountry(c);
+  if(state.country)return back();
  }
  canvas.addEventListener('pointerdown',e=>{
-  if(!ready)return;cancelAnimation();tooltip.hidden=true;canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,pointerPosition(e));
+  if(!ready)return;canvasTap=null;cancelAnimation();tooltip.hidden=true;canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,pointerPosition(e));
   gesture={start:pointerPosition(e),last:pointerPosition(e),moved:false,distance:pointers.size===2?Math.hypot(...[...pointers.values()][0].map((v,i)=>v-[...pointers.values()][1][i])):null};canvas.classList.add('is-dragging');
  });
  canvas.addEventListener('pointermove',e=>{
@@ -337,10 +385,16 @@
  });
  function release(e){
   if(!pointers.has(e.pointerId))return;const xy=pointerPosition(e),clicked=gesture&&!gesture.moved&&pointers.size===1;pointers.delete(e.pointerId);
-  if(!pointers.size){canvas.classList.remove('is-dragging');resumeAt=performance.now();lastTime=0;requestFrame();if(clicked){if(state.scene==='globe'){const c=hitCountry(xy);if(c)selectCountry(c)}else mapClick(xy)}}
+  if(!pointers.size){canvasTap=clicked?{time:performance.now()}:null;canvas.classList.remove('is-dragging');resumeAt=performance.now();lastTime=0;requestFrame();if(clicked){if(state.scene==='globe'){const c=hitCountry(xy);if(c)selectCountry(c)}else mapClick(xy)}}
   else if(gesture){gesture.moved=true;gesture.distance=null}
  }
- canvas.addEventListener('pointerup',release);canvas.addEventListener('pointercancel',e=>{pointers.delete(e.pointerId);canvas.classList.remove('is-dragging');resumeAt=performance.now();requestFrame()});canvas.addEventListener('pointerleave',()=>tooltip.hidden=true);
+ canvas.addEventListener('pointerup',release);
+ // Canvas taps activate immediately on pointerup, including after a pinch.
+ // Consume only that gesture's following native click: new markers must not
+ // receive a second activation. A fresh pointerdown always permits a new action.
+ document.addEventListener('pointerdown',()=>{canvasTap=null},{capture:true});
+ stage.addEventListener('click',e=>{const tap=canvasTap;canvasTap=null;if(!tap||!e.detail||performance.now()-tap.time>600)return;e.preventDefault();e.stopImmediatePropagation()},{capture:true});
+ canvas.addEventListener('pointercancel',e=>{canvasTap=null;pointers.delete(e.pointerId);canvas.classList.remove('is-dragging');resumeAt=performance.now();requestFrame()});canvas.addEventListener('pointerleave',()=>tooltip.hidden=true);
  canvas.addEventListener('keydown',e=>{
   if(e.key==='Escape'){e.preventDefault();back();return}
   if(['+','=','-'].includes(e.key)){e.preventDefault();zoomBy(e.key==='-'?.85:1.18);return}
