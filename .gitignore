@@ -15,3 +15,5 @@ travel-check.cjs
 boundary-research/
 boundary-check.cjs
 places-check.cjs
+region-check.cjs
+flag-check.cjs

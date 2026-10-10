@@ -3,6 +3,20 @@
  const section=document.getElementById('travels');
  if(!section)return;
  const data=window.SITE_TRAVEL;
+ // Selected flag-icons SVGs, MIT; license/source: assets/atlas/LICENSE-flags.txt and SOURCES.md.
+ // Inline only the 10 visited countries: no icon framework, font, CDN or extra image requests.
+ const countryFlags={
+  CN:'<defs><path id="travel-flag-cn-a" fill="#ff0" d="M-.6.8 0-1 .6.8-1-.3h2z"/></defs><path fill="#ee1c25" d="M0 0h640v480H0z"/><use href="#travel-flag-cn-a" width="30" height="20" transform="matrix(71.9991 0 0 72 120 120)"/><use href="#travel-flag-cn-a" width="30" height="20" transform="matrix(-12.33562 -20.5871 20.58684 -12.33577 240.3 48)"/><use href="#travel-flag-cn-a" width="30" height="20" transform="matrix(-3.38573 -23.75998 23.75968 -3.38578 288 95.8)"/><use href="#travel-flag-cn-a" width="30" height="20" transform="matrix(6.5991 -23.0749 23.0746 6.59919 288 168)"/><use href="#travel-flag-cn-a" width="30" height="20" transform="matrix(14.9991 -18.73557 18.73533 14.99929 240 216)"/>',
+  RU:'<path fill="#fff" d="M0 0h640v160H0z"/><path fill="#0039a6" d="M0 160h640v160H0z"/><path fill="#d52b1e" d="M0 320h640v160H0z"/>',
+  JP:'<defs><clipPath id="travel-flag-jp-a"><path fill-opacity=".7" d="M-88 32h640v480H-88z"/></clipPath></defs><g fill-rule="evenodd" stroke-width="1pt" clip-path="url(#travel-flag-jp-a)" transform="translate(88 -32)"><path fill="#fff" d="M-128 32h720v480h-720z"/><circle cx="523.1" cy="344.1" r="194.9" fill="#bc002d" transform="translate(-168.4 8.6)scale(.76554)"/></g>',
+  KR:'<defs><clipPath id="travel-flag-kr-a"><path fill-opacity=".7" d="M-95.8-.4h682.7v512H-95.8z"/></clipPath></defs><g fill-rule="evenodd" clip-path="url(#travel-flag-kr-a)" transform="translate(89.8 .4)scale(.9375)"><path fill="#fff" d="M-95.8-.4H587v512H-95.8Z"/><g transform="rotate(-56.3 361.6 -101.3)scale(10.66667)"><g id="travel-flag-kr-c"><path id="travel-flag-kr-b" fill="#000001" d="M-6-26H6v2H-6Zm0 3H6v2H-6Zm0 3H6v2H-6Z"/><use href="#travel-flag-kr-b" width="100%" height="100%" y="44"/></g><path stroke="#fff" d="M0 17v10"/><path fill="#cd2e3a" d="M0-12a12 12 0 0 1 0 24Z"/><path fill="#0047a0" d="M0-12a12 12 0 0 0 0 24A6 6 0 0 0 0 0Z"/><circle cy="-6" r="6" fill="#cd2e3a"/></g><g transform="rotate(-123.7 191.2 62.2)scale(10.66667)"><use href="#travel-flag-kr-c" width="100%" height="100%"/><path stroke="#fff" d="M0-23.5v3M0 17v3.5m0 3v3"/></g></g>',
+  US:'<path fill="#bd3d44" d="M0 0h640v480H0"/><path stroke="#fff" stroke-width="37" d="M0 55.3h640M0 129h640M0 203h640M0 277h640M0 351h640M0 425h640"/><path fill="#192f5d" d="M0 0h364.8v258.5H0"/><marker id="travel-flag-us-a" markerHeight="30" markerWidth="30"><path fill="#fff" d="m14 0 9 27L0 10h28L5 27z"/></marker><path fill="none" marker-mid="url(#travel-flag-us-a)" d="m0 0 16 11h61 61 61 61 60L47 37h61 61 60 61L16 63h61 61 61 61 60L47 89h61 61 60 61L16 115h61 61 61 61 60L47 141h61 61 60 61L16 166h61 61 61 61 60L47 192h61 61 60 61L16 218h61 61 61 61 60z"/>',
+  AU:'<path fill="#00008B" d="M0 0h640v480H0z"/><path fill="#fff" d="m37.5 0 122 90.5L281 0h39v31l-120 89.5 120 89V240h-40l-120-89.5L40.5 240H0v-30l119.5-89L0 32V0z"/><path fill="red" d="M212 140.5 320 220v20l-135.5-99.5zm-92 10 3 17.5-96 72H0zM320 0v1.5l-124.5 94 1-22L295 0zM0 0l119.5 88h-30L0 21z"/><path fill="#fff" d="M120.5 0v240h80V0zM0 80v80h320V80z"/><path fill="red" d="M0 96.5v48h320v-48zM136.5 0v240h48V0z"/><path fill="#fff" d="m527 396.7-20.5 2.6 2.2 20.5-14.8-14.4-14.7 14.5 2-20.5-20.5-2.4 17.3-11.2-10.9-17.5 19.6 6.5 6.9-19.5 7.1 19.4 19.5-6.7-10.7 17.6zm-3.7-117.2 2.7-13-9.8-9 13.2-1.5 5.5-12.1 5.5 12.1 13.2 1.5-9.8 9 2.7 13-11.6-6.6zm-104.1-60-20.3 2.2 1.8 20.3-14.4-14.5-14.8 14.1 2.4-20.3-20.2-2.7 17.3-10.8-10.5-17.5 19.3 6.8L387 178l6.7 19.3 19.4-6.3-10.9 17.3 17.1 11.2ZM623 186.7l-20.9 2.7 2.3 20.9-15.1-14.7-15 14.8 2.1-21-20.9-2.4 17.7-11.5-11.1-17.9 20 6.7 7-19.8 7.2 19.8 19.9-6.9-11 18zm-96.1-83.5-20.7 2.3 1.9 20.8-14.7-14.8-15.1 14.4 2.4-20.7-20.7-2.8 17.7-11L467 73.5l19.7 6.9 7.3-19.5 6.8 19.7 19.8-6.5-11.1 17.6zM234 385.7l-45.8 5.4 4.6 45.9-32.8-32.4-33 32.2 4.9-45.9-45.8-5.8 38.9-24.8-24-39.4 43.6 15 15.8-43.4 15.5 43.5 43.7-14.7-24.3 39.2 38.8 25.1Z"/>',
+  ID:'<path fill="#e70011" d="M0 0h640v240H0Z"/><path fill="#fff" d="M0 240h640v240H0Z"/>',
+  FR:'<path fill="#000091" d="M0 0h213.3v480H0z"/><path fill="#fff" d="M213.3 0h213.4v480H213.3z"/><path fill="#e1000f" d="M426.7 0H640v480H426.7z"/>',
+  IT:'<g fill-rule="evenodd" stroke-width="1pt"><path fill="#fff" d="M0 0h640v480H0z"/><path fill="#009246" d="M0 0h213.3v480H0z"/><path fill="#ce2b37" d="M426.7 0H640v480H426.7z"/></g>',
+  CH:'<g fill-rule="evenodd" stroke-width="1pt"><path fill="red" d="M0 0h640v480H0z"/><g fill="#fff"><path d="M170 195h300v90H170z"/><path d="M275 90h90v300h-90z"/></g></g>'
+ };
  const lang=()=>document.documentElement.lang.startsWith('zh')?'zh':'en';
  const name=item=>item?.name?.[lang()]||item?.name?.en||'';
  const copy={
@@ -18,10 +32,11 @@
  <button type="button" class="travel-pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><span></span></button></div></div>
  <div class="travel-body"><div class="travel-stage is-globe"><canvas class="travel-canvas" tabindex="0" role="img"></canvas><div class="travel-markers"></div>
  <div class="travel-tooltip" hidden></div><div class="travel-loading" role="status"></div><div class="travel-zoom"><button type="button" data-zoom="1">+</button><button type="button" data-zoom="-1">−</button></div><span class="travel-stage-hint"></span></div>
- <aside class="travel-sidebar"><p class="eyebrow travel-level"></p><h3 class="travel-side-title"></h3><p class="travel-summary"></p><div class="travel-place-list"></div><div class="travel-selected-city" role="status" aria-live="polite"></div><div class="travel-legend"><i></i><span></span></div></aside></div></div>
+ <aside class="travel-sidebar"><p class="eyebrow travel-level"></p><h3 class="travel-side-title"></h3><p class="travel-summary"></p><div class="travel-region-switcher" hidden><label for="travel-region-select"></label><select id="travel-region-select"></select></div><div class="travel-place-list"></div><div class="travel-selected-city" role="status" aria-live="polite"></div><div class="travel-legend"><i></i><span></span></div></aside></div></div>
  <div class="travel-bottom"><p data-travel-copy="note"></p><p class="travel-attribution"><a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a> / <a href="https://datav.aliyun.com/" target="_blank" rel="noopener noreferrer">DataV</a> / US Census / <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a></p></div>`;
  const q=s=>section.querySelector(s),stage=q('.travel-stage'),canvas=q('canvas'),ctx=canvas.getContext('2d'),markers=q('.travel-markers'),tooltip=q('.travel-tooltip');
  const backButton=q('.travel-back'),worldButton=q('.travel-world'),pauseButton=q('.travel-pause'),list=q('.travel-place-list');
+ const regionSwitcher=q('.travel-region-switcher'),regionSelect=q('#travel-region-select');
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  const state={scene:'globe',country:null,region:null,city:null,paused:false};
  let ready=false,initPromise=null,visible=false,width=1,height=1,dpr=1,unit=1;
@@ -35,6 +50,17 @@
  const countryCities=code=>data.cities.filter(c=>c.country===code);
  const visitedRegions=code=>[...new Set(countryCities(code).map(c=>c.region).filter(Boolean))];
  function button(label,action,small){const b=document.createElement('button');b.type='button';const s=document.createElement('span');s.textContent=label;b.append(s);if(small){const sub=document.createElement('small');if(small==='↗'||small==='●'){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('width','12');svg.setAttribute('height','12');svg.setAttribute('aria-hidden','true');const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d',small==='↗'?'M5 19 19 5M5 5h14v14':'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8');path.setAttribute('fill',small==='↗'?'none':'currentColor');path.setAttribute('stroke','currentColor');path.setAttribute('stroke-width','1.5');svg.append(path);sub.append(svg)}else{sub.textContent=small}b.append(sub)}b.addEventListener('click',action);return b}
+ function countryButton(country){
+  const b=button(name(country),()=>selectCountry(country),copy[lang()].cityCount(countryCities(country.code).length));
+  const label=b.firstElementChild;label.className='travel-country-name';
+  if(countryFlags[country.code]){
+   const flag=document.createElementNS('http://www.w3.org/2000/svg','svg');
+   flag.classList.add('travel-country-flag');flag.dataset.country=country.code;
+   flag.setAttribute('viewBox','0 0 640 480');flag.setAttribute('aria-hidden','true');flag.setAttribute('focusable','false');
+   flag.innerHTML=countryFlags[country.code];label.prepend(flag);
+  }
+  return b;
+ }
  function renderUI(){
   const c=copy[lang()],country=countryByCode.get(state.country),city=data.cities.find(x=>x.id===state.city);
   section.querySelectorAll('[data-travel-copy]').forEach(e=>e.textContent=c[e.dataset.travelCopy]);
@@ -53,11 +79,18 @@
   if(country){crumbs.append(document.createTextNode(' / '),button(name(country),()=>selectCountry(country)))}
   if(state.region){crumbs.append(document.createTextNode(' / '),button(name(regionData(state.country,state.region)),()=>selectRegion(state.region)))}
   if(city){const s=document.createElement('span');s.textContent=name(city);crumbs.append(document.createTextNode(' / '),s)}
-  list.replaceChildren();q('.travel-selected-city').textContent=city?`${name(city)} · ${name(countryByCode.get(city.country))}`:'';
+  regionSwitcher.hidden=!(country?.hierarchy&&state.region);
+  regionSwitcher.querySelector('label').textContent=lang()==='zh'?'切换省 / 州':'Switch province / state';
+  regionSelect.replaceChildren();
+  if(!regionSwitcher.hidden){
+   visitedRegions(country.code).forEach(id=>{const option=document.createElement('option');option.value=id;option.textContent=name(regionData(country.code,id));regionSelect.append(option)});
+   regionSelect.value=state.region;
+  }
+  list.replaceChildren();list.classList.toggle('is-country-list',!country);q('.travel-selected-city').textContent=city?`${name(city)} · ${name(countryByCode.get(city.country))}`:'';
   if(!country){
    q('.travel-level').textContent=c.countries;q('.travel-side-title').textContent=c.countryCount(countries.length);
    q('.travel-summary').textContent=`${c.cityCount(data.cities.length)} · ${c.summary}`;
-   countries.forEach(place=>list.append(button(name(place),()=>selectCountry(place),c.cityCount(countryCities(place.code).length))));
+   countries.forEach(place=>list.append(countryButton(place)));
   }else if(country.hierarchy&&!state.region){
    q('.travel-level').textContent=c.regions;q('.travel-side-title').textContent=name(country);
    q('.travel-summary').textContent=c.regionHint;
@@ -253,7 +286,7 @@
   await zoomTo(countryCamera(c));renderUI();
  }
  async function selectRegion(id){
-  if(!ready||!state.country)return;state.region=String(id);state.city=null;renderUI();await zoomTo(currentCamera());renderUI();
+  if(!ready||!state.country)return;state.region=String(id);state.city=null;tooltip.hidden=true;renderUI();await zoomTo(currentCamera());renderUI();
  }
  async function selectCity(city){
   if(!ready)return;
@@ -274,8 +307,15 @@
  function zoomBy(factor){if(!ready)return;cancelAnimation();if(state.scene==='globe'){globeZoom=Math.max(.7,Math.min(1.45,globeZoom*factor));draw()}else{camera.scale=Math.max(worldCamera().scale*.7,Math.min(16000*unit,camera.scale*factor));draw();updateMarkers()}}
  function pointerPosition(e){const r=canvas.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
  function hitCountry(xy){if(!ready)return null;if(state.scene==='globe'&&Math.hypot(xy[0]-width/2,xy[1]-height/2)>globeScale())return null;const ll=projection.invert(xy);if(!ll||!ll.every(Number.isFinite))return null;return countries.find(c=>{const f=(state.scene==='globe'?world:detail).find(f=>Number(f.id)===Number(c.id));return f&&d3.geoContains(f,ll)})}
+ function hitRegion(xy){
+  if(!ready||state.scene!=='map'||!countryByCode.get(state.country)?.hierarchy)return null;
+  const ll=projection.invert(xy);if(!ll||!ll.every(Number.isFinite))return null;
+  const visited=visitedRegions(state.country);
+  return regions.find(f=>f.country===state.country&&visited.includes(String(f.id))&&d3.geoContains(f,ll))||null;
+ }
  function mapClick(xy){
-  if(state.country&&countryByCode.get(state.country)?.hierarchy&&!state.region){const ll=projection.invert(xy),visited=visitedRegions(state.country);const f=regions.find(f=>f.country===state.country&&visited.includes(String(f.id))&&d3.geoContains(f,ll));if(f)return selectRegion(String(f.id))}
+  const region=hitRegion(xy);
+  if(region&&String(region.id)!==state.region)return selectRegion(String(region.id));
   const c=hitCountry(xy);if(c&&c.code!==state.country)selectCountry(c);
  }
  canvas.addEventListener('pointerdown',e=>{
@@ -291,7 +331,8 @@
    else if(state.scene==='globe'){rotation[0]+=dx*.22;rotation[1]=Math.max(-70,Math.min(70,rotation[1]-dy*.22));draw()}
    else{camera.center=projection.invert([width/2-dx,height/2-dy]);camera.center[1]=Math.max(-75,Math.min(75,camera.center[1]));draw();updateMarkers()}
   }else if(e.pointerType==='mouse'){
-   const c=hitCountry(xy);tooltip.hidden=!c;if(c){tooltip.textContent=name(c);tooltip.style.left=Math.min(width-tooltip.offsetWidth-9,xy[0]+13)+'px';tooltip.style.top=Math.max(7,xy[1]-36)+'px'}
+   const region=hitRegion(xy),place=region?regionData(state.country,String(region.id)):hitCountry(xy);
+   tooltip.hidden=!place;if(place){tooltip.textContent=name(place);tooltip.style.left=Math.min(width-tooltip.offsetWidth-9,xy[0]+13)+'px';tooltip.style.top=Math.max(7,xy[1]-36)+'px'}
   }
  });
  function release(e){
@@ -308,6 +349,7 @@
   e.preventDefault();cancelAnimation();const [dx,dy]=deltas[e.key];if(state.scene==='globe'){rotation[0]+=dx*.22;rotation[1]=Math.max(-70,Math.min(70,rotation[1]-dy*.22));draw()}else{camera.center=projection.invert([width/2-dx,height/2-dy]);draw();updateMarkers()}
  });
  backButton.addEventListener('click',back);worldButton.addEventListener('click',()=>goWorld(state.scene==='globe'?'map':'globe'));
+ regionSelect.addEventListener('change',()=>{if(regionSelect.value!==state.region)selectRegion(regionSelect.value)});
  pauseButton.addEventListener('click',()=>{state.paused=!state.paused;resumeAt=performance.now();renderUI();requestFrame()});
  section.querySelectorAll('[data-zoom]').forEach(b=>b.addEventListener('click',()=>zoomBy(Number(b.dataset.zoom)>0?1.2:1/1.2)));
  new ResizeObserver(resize).observe(stage);
