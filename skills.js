@@ -39,18 +39,9 @@
    </svg>
    <button class="toolbox" type="button" aria-controls="skill-items" aria-expanded="false">
     <span class="folder-layer folder-front" aria-hidden="true">
-     <svg class="toolbox-lid" viewBox="0 0 300 230">
-      <defs>
-       <linearGradient id="folder-face" x1=".2" y1="0" x2=".55" y2="1">
-        <stop stop-color="var(--folder-light)"/>
-        <stop offset=".38" stop-color="var(--folder-face)"/>
-        <stop offset="1" stop-color="var(--folder-shade)"/>
-       </linearGradient>
-      </defs>
-      <path d="M14 200 3 78Q1 62 18 62H282Q299 62 297 78L286 200Q285 216 268 216H32Q15 216 14 200Z" fill="url(#folder-face)" stroke="var(--folder-edge)" stroke-width=".8"/>
-      <path d="M5 80Q2 64 19 64H281Q298 64 295 80" stroke="#fff" stroke-opacity=".54" fill="none" stroke-width="1.6"/>
-      <use href="#brand" x="123" y="109" width="54" height="57" fill="var(--folder-mark)" opacity=".89"/>
-     </svg>
+     <span class="toolbox-lid">
+      <svg viewBox="0 0 85 89"><use href="#brand"/></svg>
+     </span>
     </span>
     <span class="toolbox-action open-label" aria-hidden="true"><span></span><i></i></span>
     <span class="toolbox-action close-label" aria-hidden="true"><span></span><i></i></span>
