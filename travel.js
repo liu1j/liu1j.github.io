@@ -142,7 +142,7 @@
    // Compile geographic paths once. Zooming then uses native Canvas transforms instead of
    // projecting tens of thousands of boundary vertices again on every animation frame.
    for(const country of [null,...countries]){buildMapCache(country);await new Promise(resolve=>setTimeout(resolve,0))}
-   ready=true;q('.travel-loading').hidden=true;resize();renderUI();requestFrame();
+   readColors();ready=true;q('.travel-loading').hidden=true;resize();renderUI();requestFrame();
   }catch(error){q('.travel-loading').replaceChildren(document.createTextNode(copy[lang()].error));const retry=button(copy[lang()].retry,init);q('.travel-loading').append(retry);console.error('Travel atlas could not load',error)}finally{initPromise=null}
   })();return initPromise;
  }
@@ -186,13 +186,22 @@
  const palettes = {
   light: {
    seaLight:'#fdfdfa', sea:'#eeede9', seaDark:'#deddd8', rim:'#aaa8a17a', grid:'#4947422c',
-   land:'#c3c2bb', boundary:'#fbfaf4ad', visited:'#575751', active:'#2e2d2a', spot:'#ffe8af'
+   land:'#c3c2bb', boundary:'#fbfaf4ad', visited:'#575751'
   },
   dark: {
    seaLight:'#474745', sea:'#2e2e2c', seaDark:'#222220', rim:'#deddd452', grid:'#fffef626',
-   land:'#63635f', boundary:'#201f1d91', visited:'#cccbc2', active:'#f5f3e7', spot:'#774511'
+   land:'#63635f', boundary:'#201f1d91', visited:'#cccbc2'
   }
  };
+ // Read the site colors only when the theme changes, outside the animation loop.
+ let accent, ink, activeLand;
+ function readColors(){
+  const style=getComputedStyle(section);
+  accent=style.getPropertyValue('--accent').trim();
+  ink=style.getPropertyValue('--on-accent').trim();
+  // Keep a visible contrast between the city dots and the land below them.
+  activeLand=d3.interpolateRgb(style.getPropertyValue('--paper').trim(),accent)(.42);
+ }
  function draw(){
   if(!ready||!ctx)return;
   const palette = palettes[document.documentElement.dataset.theme] || palettes.light;
@@ -207,7 +216,14 @@
    countries.forEach(c=>{const f=world.find(x=>Number(x.id)===Number(c.id));if(f)fillGeometry(path,f,palette.visited,palette.boundary,.75)});
    fillGeometry(path,borders,null,palette.boundary,.5);
    const shade=ctx.createRadialGradient(width*.35,height*.26,scale*.1,width/2,height/2,scale);shade.addColorStop(0,'#ffffff09');shade.addColorStop(.65,'#00000000');shade.addColorStop(1,'#17151137');fillGeometry(path,{type:'Sphere'},shade);
-   data.cities.forEach(city=>{if(!pointVisible(city.coordinates))return;const p=projection(city.coordinates);ctx.beginPath();ctx.arc(p[0],p[1],2.4*unit,0,Math.PI*2);ctx.fillStyle=palette.spot;ctx.shadowColor=palette.spot;ctx.shadowBlur=3;ctx.fill();ctx.shadowBlur=0});
+   ctx.save();
+   ctx.fillStyle=accent;ctx.strokeStyle=ink;ctx.lineWidth=1.1*unit;
+   data.cities.forEach(city=>{
+    if(!pointVisible(city.coordinates))return;
+    const [x,y]=projection(city.coordinates);
+    ctx.beginPath();ctx.arc(x,y,2.85*unit,0,Math.PI*2);ctx.fill();ctx.stroke();
+   });
+   ctx.restore();
    canvas.dataset.longitude=rotation[0].toFixed(3);
   }else{
    projection=mapProjection();const selected=countryByCode.get(state.country),cached=buildMapCache(selected);
@@ -218,10 +234,16 @@
    for(const shift of [-2*Math.PI,0,2*Math.PI]){
     const halfWidth=Math.min(Math.PI,width/(2*camera.scale));if(shift+Math.PI<=centerX-halfWidth||shift-Math.PI>=centerX+halfWidth)continue;
     ctx.save();ctx.translate(shift,0);fillCached(cached.grid,null,palette.grid,.6);
-    cached.countries.forEach(f=>{const visited=countries.some(c=>Number(c.id)===f.id),active=selected&&Number(selected.id)===f.id;fillCached(f.shape,active?palette.active:visited?palette.visited:palette.land,palette.boundary,.65)});
+    cached.countries.forEach(f=>{
+     const visited=countries.some(c=>Number(c.id)===f.id),active=selected&&Number(selected.id)===f.id;
+     fillCached(f.shape,active?activeLand:visited?palette.visited:palette.land,active?accent:palette.boundary,.65);
+    });
     if(state.country&&selected?.hierarchy){
-    const visited=visitedRegions(state.country);
-     cached.regions.forEach(f=>fillCached(f.shape,f.id===state.region?palette.active:visited.includes(f.id)?palette.visited:palette.land,palette.boundary,.75));
+     const visited=visitedRegions(state.country);
+     cached.regions.forEach(f=>{
+      const active=f.id===state.region;
+      fillCached(f.shape,active?activeLand:visited.includes(f.id)?palette.visited:palette.land,active?accent:palette.boundary,.75);
+     });
     }ctx.restore();
    }
    ctx.restore();
@@ -423,6 +445,6 @@
  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(frame);frame=0}else{lastTime=0;requestFrame()}});
  reduce.addEventListener('change',()=>{renderUI();requestFrame()});new MutationObserver(renderUI).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  // A paused globe or flat map has no pending animation frame.
- new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+ new MutationObserver(()=>{if(ready){readColors();draw()}}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
  renderUI();
 })();

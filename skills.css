@@ -1,68 +1,135 @@
+/* The paper stacks behind the tools. The moving front flap hides their point of origin. */
 .skills-stage {
-  position:relative; min-height:31rem; margin:0 auto; overflow:hidden; isolation:isolate;
-  background:var(--surface); transition:background-color .45s
+  --folder-light:#a0e0ff;
+  --folder-face:#70c6fa;
+  --folder-shade:#3999ec;
+  --folder-edge:#328ed4;
+  --folder-inside:#146ab8;
+  --folder-mark:#114e85;
+  --folder-width:21.5rem;
+  --travel:6.3rem;
+  position:relative; isolation:isolate; container-type:size; height:31.5rem; margin:auto
 }
-.toolbox-halo, .toolbox-halo::before, .toolbox-halo::after {
-  position:absolute; content:""; inset:21% 29%; border:1px solid var(--line); border-radius:50%; pointer-events:none
+.folder-layer, .toolbox {
+  position:absolute; left:50%; top:calc(50% - 1rem); translate:-50% -50%;
+  width:var(--folder-width); aspect-ratio:300/230; overflow:visible
 }
-.toolbox-halo {opacity:0; transform:scale(.4); transition:opacity 1s, transform 1s var(--ease)}
-.toolbox-halo::before {inset:-19% -24%}
-.toolbox-halo::after {inset:-39% -50%}
-.skills-stage.is-open .toolbox-halo {opacity:1; transform:scale(1)}
-.toolbox {
-  position:absolute; left:50%; top:50%; width:11.5rem; translate:-50% -50%;
-  z-index:2; border-radius:1rem; color:var(--text)
+.folder-layer {
+  transform:perspective(60rem) translateZ(0); transition:transform .72s var(--ease) .42s
 }
-.toolbox svg {display:block; width:100%; overflow:visible; filter:drop-shadow(0 .8rem .95rem var(--shadow)); transition:transform .65s var(--ease)}
-.toolbox:hover svg {transform:translateY(-.35rem) rotate(-3deg)}
-.toolbox-lid, .papers {transform-origin:110px 162px; transition:transform .85s var(--ease)}
-.is-open .toolbox-lid {transform:scale(1.055,.78)}
-.is-open .papers {transform:translateY(-24px)}
-.toolbox-action {display:block; font-size:.78rem; letter-spacing:.045em; padding-top:.7rem; font-weight:500}
+.folder-back {pointer-events:none; z-index:1}
+.folder-front {top:50%; display:block}
+.toolbox {z-index:3; border-radius:8%; outline-offset:6px}
+.is-open .toolbox {width:calc(var(--folder-width) / 2)}
+.folder-back, .toolbox-lid {display:block}
+.toolbox-lid {
+  width:100%; overflow:visible; transform-origin:50% 94%;
+  filter:drop-shadow(0 .8rem 1rem var(--shadow));
+  transition:transform .6s var(--ease) .32s
+}
+.folder-pages {transform-origin:150px 200px; transition:transform .6s var(--ease) .32s}
+/* Keep labels outside the 3D transform for crisp type at both sizes. */
+.toolbox-action {
+  display:inline-flex; align-items:center; gap:.9rem; position:absolute; left:50%; top:100%;
+  translate:-50% 0; padding:.78rem .1rem .46rem; white-space:nowrap; letter-spacing:.08em;
+  font-size:.98rem; font-weight:500; line-height:1.3; border-bottom:2px solid var(--accent);
+  opacity:0; pointer-events:none; transition:opacity .13s, color .3s
+}
+.toolbox-action:lang(en) {font-size:1.18rem; letter-spacing:.02em}
+.is-open .open-label {top:150%}
+.skills-stage:not(.is-open) .close-label {top:75%}
+.skills-stage:not(.is-open) .open-label, .skills-stage.is-open .close-label {
+  opacity:1; pointer-events:auto; transition:opacity .34s ease .5s, color .3s
+}
+.skills-stage.is-open .close-label {transition-delay:.89s,0s}
+.toolbox-action i {position:relative; width:.86rem; height:.86rem}
+.toolbox-action i::before, .open-label i::after {
+  content:""; position:absolute; inset:0; margin:auto; height:1.5px; background:currentColor
+}
+.open-label i::after {transform:rotate(90deg)}
+@media (hover:hover) {
+  .skills-stage:not(.is-open) .toolbox:hover .toolbox-lid {
+    transform:perspective(32rem) rotateX(-14deg); transition-delay:.15s
+  }
+  .toolbox:hover .toolbox-action {color:var(--accent-text)}
+}
+.skills-stage.is-open .folder-layer {
+  transform:perspective(60rem) translateZ(-60rem);
+  transition:transform .74s cubic-bezier(.28,.03,.12,1)
+}
+.is-open .toolbox-lid {
+  transform:perspective(36rem) rotateX(-48deg);
+  transition-delay:.12s
+}
+.is-open .folder-pages {transform:translateY(-22px) rotate(-3deg); transition-delay:.18s}
+
+/* Lift each item through the opening, then fan out. The two transforms
+   can reverse smoothly even if the visitor clicks again mid-flight. */
 .skill-token {
-  --x:0px; --y:0px; position:absolute; left:50%; top:50%; translate:-50% -50%;
-  width:4.45rem; height:4.45rem; padding:1rem; display:grid; place-items:center;
-  border:1px solid var(--line); border-radius:.4rem; background:#fff;
-  box-shadow:0 .5rem 1.4rem var(--shadow);
-  opacity:0; transform:translate(0,8px) scale(.15) rotate(-20deg); pointer-events:none;
-  transition:transform .85s cubic-bezier(.2,.85,.23,1.12),opacity .35s,background-color .3s,border-color .3s,box-shadow .3s;
-  z-index:1
+  --x:var(--wide-x); --y:var(--wide-y);
+  --launch:calc(.29s + var(--order) * .021s);
+  --return:calc((var(--last-tool) - var(--order)) * .011s);
+  position:absolute; left:50%; top:50%; z-index:2; display:grid; place-items:center;
+  width:4.45rem; height:4.45rem; padding:1rem; background:#fff;
+  border:1px solid var(--line); border-radius:.52rem; box-shadow:0 .42rem 1.2rem var(--shadow);
+  opacity:0; pointer-events:none; translate:-50% -50%;
+  transform:translate(0,0) rotate(0) scale(.16);
+  transition:transform .45s cubic-bezier(.36,0,.55,1) var(--return),
+             translate .35s ease-in calc(var(--return) + .14s),
+             opacity .12s ease calc(var(--return) + .31s),
+             box-shadow .28s, border-color .28s
 }
 .is-open .skill-token {
-  transform:translate(var(--x),var(--y)) rotate(var(--tilt)); opacity:1;
-  pointer-events:auto; transition-delay:var(--delay)
+  opacity:1; pointer-events:auto; translate:-50% calc(-50% - var(--travel));
+  transform:translate(var(--x),calc(var(--y) + var(--travel))) rotate(var(--tilt)) scale(1);
+  transition:transform .77s cubic-bezier(.19,.85,.25,1.055) calc(var(--launch) + .105s),
+             translate .44s cubic-bezier(.2,.68,.23,1) var(--launch),
+             opacity .13s ease var(--launch),
+             box-shadow .28s, border-color .28s
 }
 .is-open .skill-token:is(:hover,:focus-visible,[aria-pressed="true"]) {
-  transform:translate(var(--x),var(--y)) scale(1.09); border-color:var(--text);
-  box-shadow:0 .84rem 1.85rem var(--shadow); z-index:3; transition-delay:0ms
+  border-color:var(--accent);
+  box-shadow:0 0 0 2px var(--accent-wash),0 .7rem 1.7rem var(--shadow); z-index:4
 }
-.skill-token img {width:100%; height:100%; object-fit:contain; min-width:0; min-height:0}
-[data-theme=dark] .skill-token {background:#e6e5e1}
+.skill-token img {width:100%; height:100%; object-fit:contain; min-width:0; min-height:0; transition:transform .35s var(--ease)}
+.is-open .skill-token:is(:hover,:focus-visible,[aria-pressed="true"]) img {transform:scale(1.1)}
+[data-theme=dark] .skill-token {background:#eeefeb}
 .skill-token::after {
-  content:attr(aria-label); position:absolute; bottom:calc(100% + .46rem); left:50%; translate:-50% .35rem;
-  padding:.36rem .65rem; border-radius:.15rem; background:var(--text); color:var(--paper);
-  font-size:.87rem; opacity:0; white-space:nowrap; pointer-events:none;
-  transition:opacity .25s, translate .32s var(--ease)
+  content:attr(aria-label); position:absolute; bottom:calc(100% + .48rem); left:50%; translate:-50% .35rem;
+  padding:.3rem .65rem; border-radius:.15rem; background:var(--accent); color:var(--on-accent);
+  font-size:.9rem; font-weight:600; opacity:0; white-space:nowrap; pointer-events:none;
+  transition:opacity .25s,translate .32s var(--ease)
 }
 .is-open .skill-token:is(:hover,:focus-visible,[aria-pressed="true"])::after {opacity:1; translate:-50% 0}
-.is-open .skill-token:is(:hover,:focus-visible) {z-index:4}
+.is-open .skill-token:is(:hover,:focus-visible) {z-index:5}
 .skill-token:nth-child(-n+5)::after {bottom:auto; top:calc(100% + .46rem)}
-.skill-language {position:absolute; bottom:.17rem; right:.2rem; padding:.1rem .24rem; background:#a73f32; border-radius:.12rem; color:white; font-size:.65rem; font-weight:600}
-.skill-language:lang(en) {background:#276863}
-.skill-readout {display:flex; align-items:center; justify-content:center; gap:.9rem; line-height:1.6; margin:1.7rem 0 .6rem}
-.skill-readout-label {font-size:.84rem; color:var(--text); font-weight:600; letter-spacing:.05em}
-.skill-readout-name {font-size:1.1rem; font-weight:500}
-.skills-hint {text-align:center; color:var(--muted); font-size:.86rem; line-height:1.9}
-@media (max-width:850px) {
-  .skill-token {width:3.5rem; height:3.5rem; padding:.7rem}
-  .toolbox {width:9.5rem}
+.skill-language {position:absolute; bottom:.17rem; right:.2rem; padding:.1rem .24rem; background:var(--accent); color:var(--on-accent); border-radius:.12rem; font-size:.65rem; font-weight:600}
+.skill-readout {
+  display:flex; align-items:center; justify-content:center; gap:.95rem; line-height:1.6;
+  min-height:1.9rem; margin-top:.85rem; opacity:0; translate:0 .5rem; transition:opacity .2s,translate .25s
 }
-@media (max-width:600px) {
-  .skills-stage {min-height:29rem}
-  .toolbox {width:8.25rem}
-  .toolbox-halo {inset:24% 23%}
-  .toolbox-halo::before {inset:-20%}
-  .toolbox-halo::after {inset:-36%}
-  .skill-token {width:3rem; height:3rem; padding:.63rem}
-  .skill-language {font-size:.53rem}
+.skills-stage.is-open + .skill-readout {opacity:1; translate:0 0; transition:opacity .45s .5s, translate .55s var(--ease) .5s}
+.skill-readout-label {font-size:1.05rem; color:var(--accent-text); font-weight:600; font-variant-numeric:lining-nums tabular-nums}
+.skill-readout-name {display:flex; align-items:center; gap:.95rem; font-size:1.06rem; font-weight:500}
+.skill-readout-name::before {content:""; width:2.1rem; height:2px; background:var(--accent)}
+@media (max-width:1000px) {
+  .skills-stage {--folder-width:19rem}
+  .skill-token {width:3.7rem; height:3.7rem; padding:.8rem}
+}
+@media (max-width:700px) {
+  .skills-stage {--folder-width:min(16rem, 70vw); --travel:5.25rem; height:29rem}
+  .skill-token {--x:var(--compact-x); --y:var(--compact-y); width:3.15rem; height:3.15rem; padding:.63rem}
+  .skill-token::after {font-size:.78rem; padding:.26rem .45rem}
+  .skill-token:nth-child(-n+4)::after {top:auto; bottom:calc(100% + .25rem)}
+  .skill-token:nth-child(n+5):nth-child(-n+8)::after,
+  .skill-token:nth-child(n+11):nth-child(-n+14)::after {bottom:auto; top:calc(100% + .18rem)}
+  .skill-token:nth-child(n+15)::after {bottom:calc(100% + .18rem)}
+  .skill-readout {margin-top:1.3rem}
+  .skill-language {font-size:.56rem}
+  .toolbox-action {font-size:.9rem}
+  .toolbox-action:lang(en) {font-size:1.06rem}
+}
+@media (max-width:370px) {
+  .skills-stage {height:27rem}
+  .skill-token {width:2.78rem; height:2.78rem; padding:.56rem}
 }

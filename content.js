@@ -26,7 +26,7 @@ window.SITE_CONTENT = {
       "en": "My studies and internships have taken me from optimization models to investment research and capital markets. Away from the screen, I like to photograph the places I visit, from snow in Yosemite Valley to the surf at dusk on Oʻahu."
     },
     "beyondTitle": { "zh": "沿途光影", "en": "Through my lens" },
-    "beyondNote": { "zh": "从山谷到海岸，几帧舍不得删掉的画面。", "en": "A few frames I keep coming back to." },
+    "beyondNote": { "zh": "山谷、海岸，还有入夜的街头。", "en": "Valleys, coastlines, and city streets after dark." },
     "expand": { "zh": "全屏看图", "en": "View full photograph" },
     "openPortrait": { "zh": "查看马蹄湾照片", "en": "View photo at Horseshoe Bend" },
     "previousPhoto": { "zh": "上一张照片", "en": "Previous photograph" },
