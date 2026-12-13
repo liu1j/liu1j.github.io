@@ -8,6 +8,8 @@ Retrieved 2026-09-16. Logos identify institutions in the owner's education and i
 - `csc.svg`: https://companieslogo.com/img/orig/0267.HK-976932af.svg from https://companieslogo.com/citic/logo/ . Uses the CITIC emblem for China Securities at the owner's request. Replaces the cropped raster. Official CITIC asset retrieval was unavailable.
 - `bnu2.png`, `beijing8.png`: emblem only, without institutional wordmarks.
 - `primary.png`, `scu.png`: white matte removed for transparent display.
+- The white-on-transparent Columbia and SHS-BNU marks keep their original shapes. Inline SVG filters apply [Columbia Primary Blue](https://visualidentity.columbia.edu/content/color) (`#1D4F91`) and the blue sampled from the [school's published emblem](https://www.shsbnu.net/upload_dir/editor/202303/20230313111928620.jpg) (`#004F9E`). The other school emblems use their original colors in both themes.
+- All three internship logos retain the source colors. The white Morgan Stanley wordmark sits on a navy background in both themes for contrast.
 - Older CCB/CSC raster files below are source references and are no longer displayed.
 
 | File | Source |

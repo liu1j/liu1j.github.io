@@ -1,107 +1,49 @@
 // Public bilingual content. Institution links and logo paths are maintained here.
 window.SITE_CONTENT = {
   "copy": {
-    "navAbout": {
-      "zh": "关于",
-      "en": "About"
-    },
-    "navJourney": {
-      "zh": "我的足迹",
-      "en": "Journey"
-    },
-    "navBeyond": {
-      "zh": "生活切片",
-      "en": "Beyond"
-    },
-    "tagline": {
-      "zh": "保持好奇，走向更广阔的世界。",
-      "en": "Stay curious. Find a wider world."
-    },
-    "discover": {
-      "zh": "慢慢认识我",
-      "en": "Get to know me"
-    },
-    "opening": {
-      "zh": "一段旅程的开篇",
-      "en": "An unfolding story"
-    },
-    "aboutTitle": {
-      "zh": "在理性与好奇之间，\n探索自己的坐标。",
-      "en": "Rooted in thought.\nOpen to discovery."
-    },
+    "navHome": { "zh": "首页", "en": "Home" },
+    "navAbout": { "zh": "关于我", "en": "About" },
+    "navBeyond": { "zh": "影集", "en": "Photos" },
+    "navJourney": { "zh": "经历", "en": "Journey" },
+    "appearance": { "zh": "切换外观", "en": "Appearance" },
+    "system": { "zh": "跟随系统", "en": "System" },
+    "light": { "zh": "白天", "en": "Light" },
+    "dark": { "zh": "夜晚", "en": "Dark" },
+    "tagline": { "zh": "保持好奇，走向更广阔的世界。", "en": "Stay curious. Explore a wider world." },
+    "discover": { "zh": "关于我", "en": "About me" },
+    "menu": { "zh": "导航菜单", "en": "Navigation menu" },
+    "previousScene": { "zh": "切换到上一处风景", "en": "Previous landscape" },
+    "nextScene": { "zh": "切换到下一处风景", "en": "Next landscape" },
+    "soundOn": { "zh": "播放海浪声", "en": "Play ocean sounds" },
+    "soundOff": { "zh": "关闭海浪声", "en": "Mute ocean sounds" },
+    "aboutTitle": { "zh": "在数字与风景之间", "en": "Between numbers and landscapes" },
     "bio": {
-      "zh": "我是刘一骏，目前在哥伦比亚大学攻读运筹学硕士。本科就读于四川大学，学习计算机科学与技术，并辅修金融工程。从成都到纽约，从课堂到投资与资本市场的实践，我在不同的视角中积累对世界的理解。这里也会记录沿途的风景，以及生活中不断生长的好奇。",
-      "en": "I’m Yijun Liu, pursuing a master’s in Operations Research at Columbia University. I studied Computer Science and Technology with a minor in Financial Engineering at Sichuan University. From Chengdu to New York, from the classroom to investment research and capital markets, I’m finding new perspectives along the way. This is also a home for the places, moments, and curiosities that make up life beyond work."
+      "zh": "我是刘一骏，目前在纽约的哥伦比亚大学读运筹学硕士。来纽约之前，我在成都的四川大学学习计算机科学与技术，辅修金融工程。",
+      "en": "I’m Yijun Liu. I study Operations Research at Columbia University in New York. Before moving here, I studied Computer Science and Technology with a minor in Financial Engineering at Sichuan University in Chengdu."
     },
-    "onward": {
-      "zh": "继续探索 ↗",
-      "en": "AND ONWARD ↗"
+    "outside": {
+      "zh": "在课堂和实习中，我接触了优化模型、投资研究和资本市场。离开电脑，我喜欢用相机记录沿途的风景，从优胜美地山谷里的雪，到欧胡岛日落时的浪。",
+      "en": "My studies and internships have taken me from optimization models to investment research and capital markets. Away from the screen, I like to photograph the places I visit, from snow in Yosemite Valley to the surf at dusk on Oʻahu."
     },
-    "journeyTitle": {
-      "zh": "一路走来",
-      "en": "The journey so far"
-    },
-    "journeyNote": {
-      "zh": "在学习中拓宽视野，在实践中理解世界。",
-      "en": "Perspectives shaped by learning and experience."
-    },
-    "education": {
-      "zh": "教育经历",
-      "en": "Education"
-    },
-    "experience": {
-      "zh": "实习经历",
-      "en": "Experience"
-    },
-    "beyondTitle": {
-      "zh": "生活，不止一面",
-      "en": "More than one perspective"
-    },
-    "beyondNote": {
-      "zh": "给风景、偶然与新的热爱，留一点位置。",
-      "en": "A little room for places, moments, and new interests."
-    },
-    "photoTitle": {
-      "zh": "风从海湾吹来",
-      "en": "A breeze across the bay"
-    },
-    "moreTitle": {
-      "zh": "故事还在继续。",
-      "en": "Still more to discover."
-    },
-    "moreText": {
-      "zh": "未来的风景、镜头里的瞬间，还有日常中值得记下的小事。慢慢收集，慢慢分享。",
-      "en": "Places yet to see, moments to capture, and small things worth remembering. A collection that grows along the way."
-    },
-    "travel": {
-      "zh": "旅行",
-      "en": "Travel"
-    },
-    "photography": {
-      "zh": "摄影",
-      "en": "Photography"
-    },
-    "everyday": {
-      "zh": "日常",
-      "en": "Everyday"
-    },
-    "footer": {
-      "zh": "保持好奇，未完待续。",
-      "en": "Stay curious. More to come."
-    },
-    "backTop": {
-      "zh": "回到顶部 ↑",
-      "en": "Back to top ↑"
-    },
-    "details": {
-      "zh": "展开经历",
-      "en": "Read more"
-    },
-    "current": {
-      "zh": "进行中",
-      "en": "Current"
-    }
+    "beyondTitle": { "zh": "沿途光影", "en": "Through my lens" },
+    "beyondNote": { "zh": "从山谷到海岸，几帧舍不得删掉的画面。", "en": "A few frames I keep coming back to." },
+    "expand": { "zh": "全屏看图", "en": "View full photograph" },
+    "openPortrait": { "zh": "查看马蹄湾照片", "en": "View photo at Horseshoe Bend" },
+    "previousPhoto": { "zh": "上一张照片", "en": "Previous photograph" },
+    "nextPhoto": { "zh": "下一张照片", "en": "Next photograph" },
+    "close": { "zh": "关闭", "en": "Close" },
+    "journeyTitle": { "zh": "一路走来", "en": "My journey" },
+    "education": { "zh": "教育经历", "en": "Education" },
+    "experience": { "zh": "实习经历", "en": "Internships" },
+    "backTop": { "zh": "回到顶部", "en": "Back to top" },
+    "details": { "zh": "了解更多", "en": "Read more" },
+    "current": { "zh": "进行中", "en": "Current" }
   },
+  "scenes": [
+    {"id":"bay","label":{"zh":"金门大桥，旧金山","en":"Golden Gate Bridge, San Francisco"}},
+    {"id":"yosemite","label":{"zh":"优胜美地，加利福尼亚","en":"Yosemite, California"}},
+    {"id":"oahu","label":{"zh":"欧胡岛，夏威夷","en":"Oʻahu, Hawaiʻi"}}
+  ],
   "education": [
     {
       "date": {
@@ -303,11 +245,12 @@ window.SITE_CONTENT = {
     }
   ],
   "lifePhotos": [
-      {"src":"assets/travel/horseshoe-bend.webp","width":1600,"height":1067,"alt":{"zh":"马蹄湾的红色岩壁与河流，刘一骏坐在前景岩石上","en":"Yijun Liu overlooking the river and red cliffs at Horseshoe Bend"},"caption":{"zh":"河流在这里转身","en":"Where the river turns"},"location":"HORSESHOE BEND · ARIZONA"},
-      {"src":"assets/travel/las-vegas.webp","width":1600,"height":1067,"alt":{"zh":"暮色中的拉斯维加斯街道，霓虹灯逐渐亮起","en":"Neon lights along a Las Vegas street at dusk"},"caption":{"zh":"暮色里，霓虹初醒","en":"Neon wakes at dusk"},"location":"LAS VEGAS · NEVADA"},
-      {"src":"assets/travel/yosemite.webp","width":1600,"height":1067,"alt":{"zh":"优胜美地山谷中的花岗岩峭壁、森林与远处积雪","en":"Granite cliffs, forest, and distant snow in Yosemite Valley"},"caption":{"zh":"群山把喧嚣留在远处","en":"Where the world grows quiet"},"location":"YOSEMITE · CALIFORNIA"},
-      {"src":"assets/travel/oahu.webp","width":1264,"height":843,"alt":{"zh":"欧胡岛海边的层叠云幕、暮光与浪花","en":"Clouds, fading light, and rolling waves on the shore of Oahu"},"caption":{"zh":"暮光落进太平洋","en":"Twilight meets the Pacific"},"location":"OʻAHU · HAWAIʻI"},
-      {"src":"assets/travel/clearwater.webp","width":1599,"height":1066,"alt":{"zh":"Clearwater 海边的栈桥剪影与粉紫橙色晚霞","en":"A pier silhouetted against pink, purple, and orange sunset skies at Clearwater"},"caption":{"zh":"晚霞在海面停留","en":"The sunset lingers on the water"},"location":"CLEARWATER · FLORIDA"}
+      {"id":"bay","src":"assets/hero-golden-gate.png","width":1536,"height":1024,"alt":{"zh":"刘一骏站在海湾前望向金门大桥","en":"Yijun Liu looking towards the Golden Gate Bridge across the bay"},"caption":{"zh":"风从海湾吹来","en":"A breeze across the bay"},"location":"SAN FRANCISCO · CALIFORNIA"},
+      {"id":"horseshoe-bend","src":"assets/travel/horseshoe-bend.webp","width":1600,"height":1067,"alt":{"zh":"马蹄湾的红色岩壁与河流，刘一骏坐在前景岩石上","en":"Yijun Liu overlooking the river and red cliffs at Horseshoe Bend"},"caption":{"zh":"河流在这里转身","en":"Where the river turns"},"location":"HORSESHOE BEND · ARIZONA"},
+      {"id":"las-vegas","src":"assets/travel/las-vegas.webp","width":1600,"height":1067,"alt":{"zh":"暮色中的拉斯维加斯街道，霓虹灯逐渐亮起","en":"Neon lights along a Las Vegas street at dusk"},"caption":{"zh":"暮色里，霓虹初醒","en":"Neon wakes at dusk"},"location":"LAS VEGAS · NEVADA"},
+      {"id":"yosemite","src":"assets/travel/yosemite.webp","width":1600,"height":1067,"alt":{"zh":"优胜美地山谷中的花岗岩峭壁、森林与远处积雪","en":"Granite cliffs, forest, and distant snow in Yosemite Valley"},"caption":{"zh":"群山把喧嚣留在远处","en":"Where the world grows quiet"},"location":"YOSEMITE · CALIFORNIA"},
+      {"id":"oahu","src":"assets/travel/oahu.webp","width":1264,"height":843,"alt":{"zh":"欧胡岛海边的层叠云幕、暮光与浪花","en":"Clouds, fading light, and rolling waves on the shore of Oahu"},"caption":{"zh":"暮光落进太平洋","en":"Twilight meets the Pacific"},"location":"OʻAHU · HAWAIʻI"},
+      {"id":"clearwater","src":"assets/travel/clearwater.webp","width":1599,"height":1066,"alt":{"zh":"Clearwater 海边的栈桥剪影与粉紫橙色晚霞","en":"A pier silhouetted against pink, purple, and orange sunset skies at Clearwater"},"caption":{"zh":"晚霞在海面停留","en":"The sunset lingers on the water"},"location":"CLEARWATER · FLORIDA"}
   ],
   "sections": []
 };

@@ -1,40 +1,218 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101c20"><meta name="description" content="刘一骏 Yijun Liu 的个人空间：学习、经历，以及沿途的风景。">
-<title>刘一骏 · Yijun Liu</title><link rel="icon" href="assets/browser-icon.png" type="image/png"><link rel="apple-touch-icon" href="assets/brand-logo.png"><link rel="stylesheet" href="styles.css"><script src="content.js" defer></script><script src="app.js" defer></script><script src="contact-config.js" defer></script>
-<link rel="stylesheet" href="skills.css"><script src="skills.js" defer></script><link rel="stylesheet" href="travel.css"><script src="travel-data.js" defer></script><script src="travel.js" defer></script><script src="interactions.js" defer></script><link rel="stylesheet" href="wide-screen.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fafaf9">
+  <script src="appearance.js"></script>
+  <meta name="description" content="刘一骏 Yijun Liu 的个人主页。从北京、成都到纽约，记录旅途中的光影、走过的城市和我的故事。">
+  <title>刘一骏 · Yijun Liu</title>
+  <link rel="icon" href="assets/browser-icon.png" type="image/png">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/brand-logo.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="skills.css">
+  <link rel="stylesheet" href="travel.css">
+  <link rel="stylesheet" href="wide-screen.css">
+  <script src="content.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="skills.js" defer></script>
+  <script src="travel-data.js" defer></script>
+  <script src="travel.js" defer></script>
+  <script src="contact-config.js" defer></script>
+  <script src="interactions.js" defer></script>
 </head>
-<!-- Wide-screen rules are kept separate from the mobile and base design. -->
 <body>
-<a class="skip" href="#about">跳转正文 / Skip to content</a>
-<header><a class="logo" href="#home" aria-label="l1j.cn home"><span class="logo-letters">l1j</span><span class="logo-domain"><span class="logo-dot">.</span>cn</span></a><nav aria-label="Main navigation"><a href="#about" data-copy="navAbout">关于</a><a href="#journey" data-copy="navJourney">我的足迹</a><a href="#skills" data-skills-nav>技能与工具</a><a href="#travels" data-travel-nav>行至何处</a><a href="#beyond" data-copy="navBeyond">生活切片</a><a href="#contact" data-contact-copy="nav">联系我</a></nav><button id="language" type="button" aria-label="Switch to English">EN ↗</button></header>
-<main>
-<section class="hero" id="home"><img class="cover" src="assets/hero-golden-gate.png" alt="刘一骏在金门大桥前" width="1536" height="1024" fetchpriority="high"><div class="shade"></div><div class="hero-content container"><p class="eyebrow">— &nbsp; A PERSONAL JOURNAL</p><h1>Yijun Liu<span>刘一骏</span></h1><p class="tagline" data-copy="tagline">保持好奇，走向更广阔的世界。</p><a class="discover" href="#about"><span data-copy="discover">慢慢认识我</span><b>↓</b></a></div><div class="hero-bottom container"><span>01 / <span data-copy="opening">一段旅程的开篇</span></span><span>↗ GOLDEN GATE BRIDGE, SAN FRANCISCO</span></div></section>
-<section id="about" class="about container"><div class="section-heading"><div><p class="eyebrow">01 — ABOUT</p><h2 data-copy="navAbout">关于</h2></div></div><div class="about-content"><h3 class="about-statement" data-copy="aboutTitle"></h3><p class="bio" data-copy="bio"></p><div class="places"><span>BEIJING</span><i>—</i><span>CHENGDU</span><i>—</i><span>NEW YORK</span><i>—</i><span data-copy="onward"></span></div></div></section>
-<section id="journey" class="journey container"><div class="section-heading"><div><p class="eyebrow">02 — THE JOURNEY</p><h2 data-copy="journeyTitle"></h2></div><p class="note" data-copy="journeyNote"></p></div><div class="journey-grid"><div><h3 class="column-title"><span data-copy="education"></span><small>01 / EDUCATION</small></h3><div class="timeline" id="education-list"></div></div><div><h3 class="column-title"><span data-copy="experience"></span><small>02 / EXPERIENCE</small></h3><div class="timeline" id="experience-list"></div></div></div></section>
-<section id="travels" class="travel-section container" aria-labelledby="travels-title"></section>
-<section id="beyond" class="beyond container"><div class="section-heading"><div><p class="eyebrow">05 — BEYOND THE EVERYDAY</p><h2 data-copy="beyondTitle"></h2></div><p class="note" data-copy="beyondNote"></p></div><div class="life-grid"><figure class="postcard"><img src="assets/golden-gate.webp" alt="金门大桥与海湾" width="2400" height="1600" loading="lazy"><span class="figure-number">FIG. 001</span><figcaption><small>A MOMENT AWAY</small><span data-copy="photoTitle"></span><small>SAN FRANCISCO · CALIFORNIA</small></figcaption></figure><div class="open-page"><span class="orbit" aria-hidden="true">✳</span><p class="eyebrow">ROOM FOR MORE</p><h3 data-copy="moreTitle"></h3><p data-copy="moreText"></p><div class="tags"><span data-copy="travel"></span><span data-copy="photography"></span><span data-copy="everyday"></span></div></div></div><div id="additional-sections"></div></section>
-<section id="contact" class="contact container" aria-labelledby="contact-title">
- <div class="contact-intro">
-  <p class="eyebrow">06 — SAY HELLO</p>
-  <h2 id="contact-title" data-contact-copy="title">让对话，从这里开始。</h2>
-  <p data-contact-copy="intro">无论是交流想法、探讨合作，还是简单打个招呼，都欢迎在这里留下姓名、邮箱和想聊的内容。收到留言后，我会通过您填写的邮箱与您联系。</p>
-  <span class="contact-signature">Yijun Liu<span> ↗</span></span>
- </div>
- <form id="contact-form" class="contact-form" aria-describedby="contact-privacy contact-status">
-  <div class="form-row">
-   <label for="contact-name"><span data-contact-copy="name">姓名</span><input id="contact-name" name="name" autocomplete="name" required maxlength="80"></label>
-   <label for="contact-email"><span data-contact-copy="email">邮箱</span><input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="254"></label>
+<svg class="vectors" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <!-- The supplied crown and SHS-BNU emblem contain white ink on transparency. -->
+    <filter id="columbia-ink" color-interpolation-filters="sRGB">
+      <feFlood flood-color="#1d4f91"/>
+      <feComposite in2="SourceAlpha" operator="in"/>
+    </filter>
+    <filter id="shsbnu-ink" color-interpolation-filters="sRGB">
+      <feFlood flood-color="#004f9e"/>
+      <feComposite in2="SourceAlpha" operator="in"/>
+    </filter>
+    <symbol id="brand" viewBox="0 0 85 89">
+        <path d="M1 6C9 5 16 3 22 0v56c0 6 2 7 10 7h3c5 0 7-2 7-7V16L27 24l-1.3-2.1L52.4 3H54v53c0 6 2 7 10 7v2.3H1V63c7 0 9-2 9-7V15c0-6-2-7-9-7Z"/>
+        <path d="M61 26c7-.5 15-2.5 21-5v39c0 17-10 28-26 28-10 0-17-4-17-10a6.2 6.2 0 1 1 12.4.5c-.7 4 1.1 7.2 6 7.2C67 85.7 70 76 70 65V34c0-5-2-6-9-6Z"/>
+        <circle cx="76" cy="8.5" r="7.5"/>
+    </symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.25"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14.3A9.35 9.35 0 0 1 9.7 3.2a9.2 9.2 0 1 0 11.1 11.1Z"/></symbol>
+    <symbol id="display" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="1.7"/><path d="M12 18v3m-4 0h8"/></symbol>
+    <symbol id="long-arrow" viewBox="0 0 48 20"><path d="M1 10h45M37 1l9 9-9 9"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="north-east" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5.1-8 12-8 12S4 15.1 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+  </defs>
+</svg>
+<a class="skip" href="#about">跳到正文 / Skip to content</a>
+<header>
+  <div class="bar edge">
+    <a class="logo" href="#home" aria-label="Yijun Liu · l1j.cn"><svg aria-hidden="true"><use href="#brand"/></svg></a>
+    <nav id="menu" aria-label="主导航">
+      <a href="#home" data-copy="navHome">首页</a>
+      <a href="#about" data-copy="navAbout">关于我</a>
+      <a href="#beyond" data-copy="navBeyond">影集</a>
+      <a href="#travels" data-travel-nav>足迹</a>
+      <a href="#journey" data-copy="navJourney">经历</a>
+      <a href="#skills" data-skills-nav>工具箱</a>
+      <a href="#contact" data-contact-copy="nav">联系我</a>
+    </nav>
+    <div class="utilities">
+      <button type="button" id="sound" aria-label="海浪声" aria-pressed="false">
+        <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      </button>
+      <div class="appearance">
+        <button type="button" id="theme-toggle" data-label="appearance" aria-expanded="false" aria-controls="theme-options">
+          <svg class="icon day" aria-hidden="true"><use href="#sun"/></svg>
+          <svg class="icon night" aria-hidden="true"><use href="#moon"/></svg>
+        </button>
+        <div id="theme-options" role="radiogroup" data-label="appearance" hidden>
+          <label><input type="radio" name="theme" value="system" checked><svg class="icon" aria-hidden="true"><use href="#display"/></svg><span data-copy="system">跟随系统</span></label>
+          <label><input type="radio" name="theme" value="light"><svg class="icon" aria-hidden="true"><use href="#sun"/></svg><span data-copy="light">白天</span></label>
+          <label><input type="radio" name="theme" value="dark"><svg class="icon" aria-hidden="true"><use href="#moon"/></svg><span data-copy="dark">夜晚</span></label>
+        </div>
+      </div>
+      <span class="divider"></span>
+      <button type="button" id="language" aria-label="Switch to English"><span>EN</span></button>
+      <button type="button" id="menu-toggle" aria-controls="menu" aria-expanded="false" aria-label="菜单"><span></span><span></span></button>
+    </div>
   </div>
-  <label for="contact-message"><span data-contact-copy="message">想聊些什么</span><textarea id="contact-message" name="message" rows="5" required maxlength="5000"></textarea></label>
-  <div class="form-trap" aria-hidden="true"><label>Leave this empty<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
-  <p id="contact-privacy" class="form-privacy" data-contact-copy="privacy">您提供的信息仅用于此次沟通，不会公开展示。点击发送即表示同意将这些信息提交给本站的表单服务用于转达留言。</p>
-  <div class="form-actions"><button type="submit" id="contact-submit" disabled><span data-contact-copy="send">发送留言</span><svg viewBox="0 0 24 24" class="symbol-icon" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button><span class="contact-note" data-contact-copy="note">一封邮件，一段新的对话。</span></div>
-  <p id="contact-status" role="status" aria-live="polite">留言通道准备中，暂未开放提交。</p>
- </form>
-</section>
+</header>
+<main>
+  <section class="hero edge" id="home" aria-labelledby="title" data-scene="0">
+    <div class="exhibition">
+      <div class="artwork">
+        <div class="hero-media">
+          <div class="scene is-current">
+            <img class="cover" src="assets/hero-golden-gate.png" fetchpriority="high" alt="刘一骏站在海湾前望向金门大桥" width="1536" height="1024">
+          </div>
+          <div class="scene"><img alt="" width="1600" height="1067" fetchpriority="low"></div>
+          <div class="scene"><img alt="" width="1264" height="843" fetchpriority="low"></div>
+        </div>
+      </div>
+      <div class="hero-content">
+        <p class="greeting" lang="zh-CN">刘一骏</p>
+        <h1 id="title" lang="en"><span>Yijun</span> <em>Liu</em></h1>
+        <p class="tagline" data-copy="tagline">保持好奇，走向更广阔的世界。</p>
+        <a class="discover" href="#about"><span data-copy="discover">关于我</span><svg class="icon" aria-hidden="true"><use href="#north-east"/></svg></a>
+      </div>
+    </div>
+    <div class="hero-bottom">
+      <a href="#about" class="scroll-cue" data-label="discover"><svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg><span>SCROLL</span></a>
+      <div class="plate">
+        <div class="location" aria-live="polite" aria-atomic="true">
+          <span class="figure-no" lang="en">Fig. <span>01</span></span>
+          <span class="scene-location"></span>
+        </div>
+        <div class="scene-selector">
+          <button class="circle prev" type="button" data-label="previousScene"><svg class="icon" aria-hidden="true"><use href="#long-arrow"/></svg></button>
+          <div class="counter" aria-hidden="true"><strong>01</strong><span class="track"></span>03</div>
+          <button class="circle next" type="button" data-label="nextScene"><svg class="icon" aria-hidden="true"><use href="#long-arrow"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
 
-</main><footer class="container"><a class="logo" href="#home" aria-label="l1j.cn home"><span class="logo-letters">l1j</span><span class="logo-domain"><span class="logo-dot">.</span>cn</span></a><p>© <span id="year"></span> Yijun Liu &nbsp; / &nbsp; <span data-copy="footer"></span></p><a href="#home" data-copy="backTop"></a></footer><noscript><p class="container">请启用 JavaScript 查看完整经历。Please enable JavaScript to view the full timeline.</p></noscript>
-</body></html>
+  <section id="about" class="about container chapter" aria-labelledby="about-title">
+    <div class="about-content">
+      <p class="eyebrow">01 <span></span> ABOUT ME</p>
+      <h2 data-copy="aboutTitle" id="about-title"></h2>
+      <p class="bio" data-copy="bio"></p>
+      <p class="bio" data-copy="outside"></p>
+      <div class="places"><span>Beijing</span><i></i><span>Chengdu</span><i></i><span>New York</span></div>
+    </div>
+    <div class="portrait">
+      <button type="button" class="print" data-label="openPortrait">
+        <img src="assets/travel/horseshoe-bend.webp" loading="lazy" width="1600" height="1067" alt="">
+        <span class="print-caption"><span>Horseshoe Bend, AZ</span><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+      </button>
+    </div>
+  </section>
+
+  <section id="beyond" class="beyond container chapter" aria-labelledby="beyond-title">
+    <div class="section-heading">
+      <div><p class="eyebrow">02 <span></span> PHOTO JOURNAL</p><h2 id="beyond-title" data-copy="beyondTitle"></h2></div>
+      <p class="note" data-copy="beyondNote"></p>
+    </div>
+    <div class="album">
+      <button type="button" class="frame" data-label="expand">
+        <span class="frame-images"></span>
+        <span class="enlarge"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+      </button>
+      <div class="album-panel">
+        <div class="caption" aria-live="polite" aria-atomic="true"></div>
+        <div class="thumbnails"></div>
+        <div class="album-nav">
+          <button class="circle prev" type="button" data-label="previousPhoto"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button class="circle next" type="button" data-label="nextPhoto"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <span class="album-count"></span>
+        </div>
+      </div>
+    </div>
+    <div id="additional-sections"></div>
+  </section>
+  <section id="travels" class="travel-section container chapter" aria-labelledby="travels-title"></section>
+
+  <section id="journey" class="journey chapter container" aria-labelledby="journey-title">
+    <div class="section-heading">
+      <div><p class="eyebrow">04 <span></span> JOURNEY</p><h2 id="journey-title" data-copy="journeyTitle"></h2></div>
+      <div class="switcher">
+        <button type="button" data-copy="education" aria-pressed="true" aria-controls="education-list"></button>
+        <button type="button" data-copy="experience" aria-pressed="false" aria-controls="experience-list"></button>
+      </div>
+    </div>
+    <div class="journey-lists">
+      <div class="timeline" id="education-list"></div>
+      <div class="timeline" id="experience-list" hidden></div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="contact-title">
+    <div class="container contact-body">
+      <div class="contact-intro">
+        <p class="eyebrow">06 <span></span> SAY HELLO</p>
+        <h2 id="contact-title" data-contact-copy="title">给我写封信。</h2>
+        <p data-contact-copy="intro"></p>
+      </div>
+      <form id="contact-form" class="contact-form" aria-describedby="contact-privacy contact-status">
+        <div class="form-row">
+          <label for="contact-name"><span data-contact-copy="name">姓名</span><input id="contact-name" name="name" autocomplete="name" required maxlength="80"></label>
+          <label for="contact-email"><span data-contact-copy="email">邮箱</span><input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="254"></label>
+        </div>
+        <label for="contact-message"><span data-contact-copy="message">想聊些什么</span><textarea id="contact-message" name="message" rows="3" required maxlength="5000"></textarea></label>
+        <div class="form-trap" aria-hidden="true"><label>Leave this empty<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+        <p id="contact-privacy" class="form-privacy" data-contact-copy="privacy"></p>
+        <div class="form-actions">
+          <button type="submit" id="contact-submit" class="send" disabled><span data-contact-copy="send">发送留言</span><svg class="icon" aria-hidden="true"><use href="#north-east"/></svg></button>
+          <span class="contact-note" data-contact-copy="note"></span>
+        </div>
+        <p id="contact-status" role="status" aria-live="polite">留言通道准备中，暂未开放提交。</p>
+      </form>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container bottom-bar">
+    <a class="logo" href="#home" aria-label="Yijun Liu · l1j.cn"><svg aria-hidden="true"><use href="#brand"/></svg></a>
+    <p>© <span id="year"></span> Yijun Liu</p>
+    <a href="#home" class="back-top"><span data-copy="backTop"></span><svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </div>
+</footer>
+<dialog id="lightbox" aria-labelledby="lightbox-caption">
+  <button type="button" class="circle close" data-label="close" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+  <img src="assets/hero-golden-gate.png" alt="" loading="lazy">
+  <div class="lightbox-bar">
+    <button type="button" class="circle prev" data-label="previousPhoto"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+    <div id="lightbox-caption" aria-live="polite"></div>
+    <button type="button" class="circle next" data-label="nextPhoto"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+  </div>
+</dialog>
+<noscript>请启用 JavaScript 浏览完整主页。Please enable JavaScript to explore this page.</noscript>
+</body>
+</html>

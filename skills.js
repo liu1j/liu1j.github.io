@@ -1,59 +1,63 @@
 (() => {
  const entries = [
   ['Python','Python','python.svg'],['Wind','Wind','wind.png'],
-  ['Excel','Excel','microsoftexcel.svg','#36b77e'],['PowerPoint','PowerPoint','microsoftpowerpoint.svg','#ec866c'],
-  ['Word','Word','microsoftword.svg','#66a5ee'],['SQL','SQL','database.svg','#a3c2cc'],
+  ['Excel','Excel','microsoftexcel.svg'],['PowerPoint','PowerPoint','microsoftpowerpoint.svg'],
+  ['Word','Word','microsoftword.svg'],['SQL','SQL','database.svg'],
   ['C++','C++','cplusplus.svg'],['R','R','r.svg'],['Java','Java','java.svg'],
   ['JavaScript','JavaScript','javascript.svg'],['MATLAB','MATLAB','matlab.svg'],
   ['EViews','EViews','eviews.png'],['Stata','Stata','stata.svg'],
-  ['摄影','Photography','camera.svg','#d0bd96'],['剪辑','Video editing','clapperboard.svg','#d0bd96'],
-  ['普通话','Mandarin','languages.svg','#c4d2cc','中'],['英语','English','languages.svg','#c4d2cc','EN']
+  ['摄影','Photography','camera.svg'],['剪辑','Video editing','clapperboard.svg'],
+  ['普通话','Mandarin','languages.svg','中'],['英语','English','languages.svg','EN']
  ];
  const copy={
-  zh:{title:'技能与工具',intro:'让想法落地，也让好奇心有处可去。',hint:'点击图标，认识一项所长；点击箱子，收起或再次展开。',open:'打开工具箱',close:'收起工具箱',idle:'每一件工具，都是探索世界的另一种方式。',selected:'正在探索',count:'15 件工具 · 不止一种可能'},
-  en:{title:'Skills & tools',intro:'Ways to bring ideas to life. Room to stay curious.',hint:'Select an icon to discover a skill. Tap the box to gather or unfold.',open:'Open the toolbox',close:'Close the toolbox',idle:'Every tool is another way to explore the world.',selected:'IN THE TOOLBOX',count:'15 TOOLS · MANY POSSIBILITIES'}
+  zh:{nav:'工具箱',title:'我的工具箱',intro:'从写代码、看市场，到拍照和剪片。',hint:'选择图标查看名称，点击文件夹可以收放。',open:'打开工具箱',close:'收起工具箱',idle:'技能与工具'},
+  en:{nav:'Toolkit',title:'Skills & tools',intro:'For code, markets, photographs and film.',hint:'Select an icon to see its name. Use the folder to gather or reveal them.',open:'Open toolkit',close:'Close toolkit',idle:'In my toolkit'}
  };
- const section=document.createElement('section');section.id='skills';section.className='skills-section container';section.setAttribute('aria-labelledby','skills-title');
- section.innerHTML=`<div class="skills-heading"><div><p class="eyebrow">03 — SKILLS & TOOLS</p><h2 id="skills-title"></h2></div><p class="skills-intro"></p></div>
- <div class="skills-stage"><div class="toolbox-halo" aria-hidden="true"></div><div class="skill-items" id="skill-items"></div>
+ const section=document.createElement('section');section.id='skills';section.className='skills-section container chapter';section.setAttribute('aria-labelledby','skills-title');
+ section.innerHTML=`<div class="skills-heading section-heading"><div><p class="eyebrow">05 <span></span> TOOLKIT</p><h2 id="skills-title"></h2></div><p class="skills-intro note"></p></div>
+ <div class="skills-stage"><div class="toolbox-halo" aria-hidden="true"></div>
  <button class="toolbox" type="button" aria-controls="skill-items" aria-expanded="false">
- <svg viewBox="0 0 240 200" aria-hidden="true"><defs>
- <linearGradient id="box-front" x2="1" y2="1"><stop stop-color="#50625f"/><stop offset="1" stop-color="#1b2b2e"/></linearGradient>
- <linearGradient id="box-side" x2="1" y2="1"><stop stop-color="#334543"/><stop offset="1" stop-color="#132124"/></linearGradient>
- <linearGradient id="box-top" x2="0" y2="1"><stop stop-color="#73817a"/><stop offset="1" stop-color="#3d514c"/></linearGradient>
- </defs><ellipse cx="120" cy="177" rx="83" ry="12" fill="#000" opacity=".24"/>
- <path d="M32 79 120 47 208 79 120 111Z" fill="#091619" stroke="#b8c6b0" stroke-opacity=".25"/>
- <path d="M32 79 120 111 120 172 32 136Z" fill="url(#box-front)" stroke="#b8c6b0" stroke-opacity=".22"/>
- <path d="M120 111 208 79 208 136 120 172Z" fill="url(#box-side)" stroke="#b8c6b0" stroke-opacity=".2"/>
- <path d="M65 111 89 120" stroke="#c4b693" stroke-width="2" stroke-linecap="round"/>
- <g class="toolbox-lid"><path d="M29 72 120 39 211 72 120 107Z" fill="url(#box-top)" stroke="#ced7c0" stroke-opacity=".45"/>
- <path d="M29 72 120 107 211 72 211 81 120 116 29 81Z" fill="#374945" stroke="#c4b693" stroke-opacity=".3"/>
- <path d="M94 64 120 55 146 64 120 74Z" fill="none" stroke="#c4b693" stroke-opacity=".65"/></g></svg>
- <span class="toolbox-action"></span></button></div>
+ <svg viewBox="0 0 220 176" aria-hidden="true"><defs>
+ <linearGradient id="back" x2=".3" y2="1"><stop stop-color="#d1a56c"/><stop offset="1" stop-color="#8c4f26"/></linearGradient>
+ <linearGradient id="front" x2="0" y2="1"><stop stop-color="#e5b477"/><stop offset="1" stop-color="#ba743d"/></linearGradient>
+ </defs>
+ <path d="M23 142 15 35Q14 22 28 22h49q8 0 14 7l8 9h91q15 0 14 15l-7 89Z" fill="url(#back)"/>
+ <g class="papers">
+  <rect x="36" y="46" width="150" height="88" rx="7" fill="#d3d1c8" transform="rotate(5 110 125)"/>
+  <rect x="35" y="49" width="150" height="90" rx="7" fill="white" transform="rotate(-8 110 125)"/>
+  <path d="m51 72 108-15m-106 25 63-9" stroke="#ccc9c1" stroke-width="4" stroke-linecap="round"/>
+ </g>
+ <g class="toolbox-lid">
+  <path d="M21 149 10 73q-2-13 11-13h178q13 0 11 13l-11 76q-2 12-14 12H35q-12 0-14-12" fill="url(#front)" stroke="#daab77" stroke-width="1"/>
+  <use href="#brand" x="86" y="85" width="48" height="50" fill="white" opacity=".94"/>
+ </g></svg>
+ <span class="toolbox-action"></span></button>
+ <div class="skill-items" id="skill-items"></div></div>
  <div class="skill-readout" role="status" aria-live="polite"><span class="skill-readout-label"></span><p class="skill-readout-name"></p></div>
  <p class="skills-hint"></p>`;
  document.getElementById('journey').after(section);
  const stage=section.querySelector('.skills-stage'),items=section.querySelector('.skill-items'),box=section.querySelector('.toolbox');
- const mobile=matchMedia('(max-width:600px)'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ const mobile=matchMedia('(max-width:600px)');
  let opened=false,interacted=false,selected=-1;
  const lang=()=>document.documentElement.lang.startsWith('zh')?'zh':'en';
  const buttons=entries.map((entry,i)=>{
   const button=document.createElement('button');button.type='button';button.className='skill-token';button.tabIndex=-1;
   button.style.setProperty('--delay',`${i*22}ms`);button.style.setProperty('--tilt',`${[ -7,5,-3,7,-5][i%5]}deg`);
   const image=document.createElement('img');image.src=`assets/skills/${entry[2]}`;image.alt='';image.width=36;image.height=36;
-  // Use actual image elements so icons also render in local file previews (CSS masks can be blocked).
-  if(entry[3])image.style.filter=entry[0]==='Excel'?'invert(64%) sepia(42%) saturate(652%) hue-rotate(103deg)':entry[0]==='PowerPoint'?'invert(66%) sepia(40%) saturate(781%) hue-rotate(324deg)':entry[0]==='Word'?'invert(65%) sepia(43%) saturate(1515%) hue-rotate(184deg)':'invert(83%) sepia(14%) saturate(493%) hue-rotate(356deg)';
   button.append(image);
-  if(entry[4]){const badge=document.createElement('span');badge.className='skill-language';badge.textContent=entry[4];button.append(badge)}
+  if(entry[3]){
+   const badge=document.createElement('span');badge.className='skill-language';
+   badge.textContent=entry[3];badge.lang=entry[3]==='EN'?'en':'zh-CN';button.append(badge);
+  }
   button.addEventListener('click',()=>{selected=i;render()});items.append(button);return button;
  });
  function render(){
   const c=copy[lang()];section.querySelector('#skills-title').textContent=c.title;
-  document.querySelector('[data-skills-nav]').textContent=c.title;
+  document.querySelector('[data-skills-nav]').textContent=c.nav;
   section.querySelector('.skills-intro').textContent=c.intro;section.querySelector('.skills-hint').textContent=c.hint;
   box.setAttribute('aria-label',opened?c.close:c.open);box.setAttribute('aria-expanded',String(opened));
   section.querySelector('.toolbox-action').textContent=opened?c.close:c.open;
-  section.querySelector('.skill-readout-label').textContent=selected<0?(lang()==='zh'?`${entries.length} 件工具 · 不止一种可能`:`${entries.length} TOOLS · MANY POSSIBILITIES`):c.selected;
+  section.querySelector('.skill-readout-label').textContent=selected<0?String(entries.length):String(selected+1).padStart(2,'0')+' / '+entries.length;
   section.querySelector('.skill-readout-name').textContent=selected<0?c.idle:entries[selected][lang()==='zh'?0:1];
   buttons.forEach((button,i)=>{button.setAttribute('aria-label',entries[i][lang()==='zh'?0:1]);button.setAttribute('aria-pressed',String(selected===i));button.tabIndex=opened?0:-1;button.setAttribute('aria-hidden',String(!opened))});
  }
@@ -68,9 +72,7 @@
   buttons.forEach((button,i)=>{button.style.setProperty('--x',`${(positions[i][0]-50)*width/100}px`);button.style.setProperty('--y',`${(positions[i][1]-50)*height/100}px`)});
  }
  new ResizeObserver(layout).observe(stage);mobile.addEventListener('change',layout);
- const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)&&!interacted){toggle(true);observer.disconnect()}},{threshold:.55});observer.observe(stage);
+ const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)&&!interacted){toggle(true);observer.disconnect()}},{threshold:.25});observer.observe(stage);
  new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
- // Reduced motion retains the same controls and layout, without the burst animation.
- reduce.addEventListener('change',()=>stage.classList.toggle('motion-reduced',reduce.matches));
- stage.classList.toggle('motion-reduced',reduce.matches);layout();render();
+ layout();render();
 })();

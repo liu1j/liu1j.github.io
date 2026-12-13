@@ -20,12 +20,12 @@
  const lang=()=>document.documentElement.lang.startsWith('zh')?'zh':'en';
  const name=item=>item?.name?.[lang()]||item?.name?.en||'';
  const copy={
-  zh:{nav:'行至何处',title:'行至何处',intro:'从熟悉的街巷，到远方的山海。把走过的世界，慢慢点亮。',world:'世界',globe:'回到地球',map:'世界地图',back:'上一级',pause:'暂停自转',play:'继续自转',loading:'正在展开世界…',error:'地图暂未加载成功，您仍可查看下方目的地。',retry:'重新加载地图',drag:'拖动旋转 · 点击点亮的国家',pan:'拖动平移 · 双指缩放 · 点击足迹',countries:'已到访国家',regions:'已到访省 / 州',cities:'到访地点',countryCount:n=>`${n} 个国家`,cityCount:n=>`${n} 处足迹`,regionCount:n=>`${n} 个省级地区`,summary:'每一处足迹，都是世界里的一个坐标。',regionHint:'选择点亮的省级地区，继续探索足迹。',cityHint:'点击地图中的地点，或从列表中选择。周边已有足迹也会显示。',visited:'已到访',note:'足迹还在延伸，下一站留给未来。',keys:'可用方向键旋转或平移，加减键缩放，Esc 返回。',zoomIn:'放大',zoomOut:'缩小',sources:'地图',citySelected:'地点',nearby:'周边足迹'},
-  en:{nav:'Places',title:'Places I’ve been',intro:'Familiar streets. Distant shores. A world illuminated, one journey at a time.',world:'World',globe:'Back to globe',map:'World map',back:'Back',pause:'Pause rotation',play:'Resume rotation',loading:'Unfolding the world…',error:'The map could not load. You can still browse the destinations below.',retry:'Reload map',drag:'Drag to rotate · Select a highlighted country',pan:'Drag to pan · Pinch to zoom · Select a place',countries:'COUNTRIES VISITED',regions:'PROVINCES / STATES VISITED',cities:'PLACES VISITED',countryCount:n=>`${n} countries`,cityCount:n=>`${n} places`,regionCount:n=>`${n} regions`,summary:'Each place is a coordinate in a growing personal atlas.',regionHint:'Select a highlighted region to discover its places.',cityHint:'Select a place on the map or in the list. Nearby places visited remain visible.',visited:'Visited',note:'More places to discover. More stories to come.',keys:'Arrow keys rotate or pan; plus/minus zoom; Escape goes back.',zoomIn:'Zoom in',zoomOut:'Zoom out',sources:'Map',citySelected:'PLACE',nearby:'Nearby places'}
+  zh:{nav:'足迹',title:'旅行足迹',intro:'转动地球，看看我去过的地方。',world:'世界',globe:'回到地球',map:'世界地图',back:'上一级',pause:'暂停自转',play:'继续自转',loading:'正在展开世界…',error:'地图暂未加载成功，您仍可查看下方目的地。',retry:'重新加载地图',drag:'拖动旋转 · 点击点亮的国家',pan:'拖动平移 · 双指缩放 · 点击足迹',countries:'已到访国家',regions:'已到访省 / 州',cities:'到访地点',countryCount:n=>`${n} 个国家`,cityCount:n=>`${n} 处足迹`,regionCount:n=>`${n} 个省级地区`,summary:'选择一个国家查看详情。',regionHint:'选择点亮的省级地区，继续探索足迹。',cityHint:'点击地图中的地点，或从列表中选择。周边已有足迹也会显示。',visited:'已到访',note:'拖动地图，使用加减键缩放，按 Esc 返回上一级。',keys:'可用方向键旋转或平移，加减键缩放，Esc 返回。',zoomIn:'放大',zoomOut:'缩小',sources:'地图',citySelected:'地点',nearby:'周边足迹'},
+  en:{nav:'Places',title:'Places I’ve been',intro:'Spin the globe to explore the places I’ve visited.',world:'World',globe:'Back to globe',map:'World map',back:'Back',pause:'Pause rotation',play:'Resume rotation',loading:'Unfolding the world…',error:'The map could not load. You can still browse the destinations below.',retry:'Reload map',drag:'Drag to rotate · Select a highlighted country',pan:'Drag to pan · Pinch to zoom · Select a place',countries:'COUNTRIES VISITED',regions:'PROVINCES / STATES VISITED',cities:'PLACES VISITED',countryCount:n=>`${n} countries`,cityCount:n=>`${n} places`,regionCount:n=>`${n} regions`,summary:'Choose a country to explore.',regionHint:'Select a highlighted region to discover its places.',cityHint:'Select a place on the map or in the list. Nearby places visited remain visible.',visited:'Visited',note:'Drag to move, use + or − to zoom, press Esc to go back.',keys:'Arrow keys rotate or pan; plus/minus zoom; Escape goes back.',zoomIn:'Zoom in',zoomOut:'Zoom out',sources:'Map',citySelected:'PLACE',nearby:'Nearby places'}
  };
  const countries=data.countries.filter(c=>data.cities.some(city=>city.country===c.code));
  const countryByCode=new Map(data.countries.map(c=>[c.code,c]));
- section.innerHTML=`<div class="section-heading"><div><p class="eyebrow">04 — A WORLD OF FOOTPRINTS</p><h2 id="travels-title" data-travel-copy="title"></h2></div><p class="note" data-travel-copy="intro"></p></div>
+ section.innerHTML=`<div class="section-heading"><div><p class="eyebrow">03 <span></span> TRAVEL ATLAS</p><h2 id="travels-title" data-travel-copy="title"></h2></div><p class="note" data-travel-copy="intro"></p></div>
  <div class="travel-card"><div class="travel-toolbar"><div class="travel-breadcrumbs" aria-label="Breadcrumb"></div><div class="travel-controls">
  <button type="button" class="travel-back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 5-7 7 7 7M6 12h14"/></svg><span></span></button>
  <button type="button" class="travel-world"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18 5-5 5-13 0-18"/></svg><span></span></button>
@@ -183,20 +183,31 @@
  }
  function fillCached(shape,fill,stroke,line=.6){if(fill){ctx.fillStyle=fill;ctx.fill(shape)}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=line/camera.scale;ctx.stroke(shape)}}
  function pointVisible(coordinates,p=projection){if(state.scene==='globe')return d3.geoDistance(coordinates,p.invert([width/2,height/2]))<Math.PI/2-.01;const v=p(coordinates);return v&&v[0]>12&&v[0]<width-12&&v[1]>12&&v[1]<height-45}
+ const palettes = {
+  light: {
+   seaLight:'#fdfdfa', sea:'#eeede9', seaDark:'#deddd8', rim:'#aaa8a17a', grid:'#4947422c',
+   land:'#c3c2bb', boundary:'#fbfaf4ad', visited:'#575751', active:'#2e2d2a', spot:'#ffe8af'
+  },
+  dark: {
+   seaLight:'#474745', sea:'#2e2e2c', seaDark:'#222220', rim:'#deddd452', grid:'#fffef626',
+   land:'#63635f', boundary:'#201f1d91', visited:'#cccbc2', active:'#f5f3e7', spot:'#774511'
+  }
+ };
  function draw(){
   if(!ready||!ctx)return;
+  const palette = palettes[document.documentElement.dataset.theme] || palettes.light;
   ctx.clearRect(0,0,width,height);
   if(state.scene==='globe'){
    const scale=globeScale();projection=d3.geoOrthographic().rotate(rotation).scale(scale).translate([width/2,height/2]).precision(.7);
    const path=d3.geoPath(projection,ctx);
-   ctx.save();ctx.beginPath();ctx.arc(width/2,height/2,scale+2,0,2*Math.PI);ctx.shadowColor='#9fbfb85c';ctx.shadowBlur=18*unit;ctx.strokeStyle='#83aaa85c';ctx.lineWidth=1.2*unit;ctx.stroke();ctx.restore();
-   const sea=ctx.createRadialGradient(width*.38,height*.30,scale*.12,width/2,height/2,scale);sea.addColorStop(0,'#294b50');sea.addColorStop(.7,'#17343e');sea.addColorStop(1,'#0c202d');
-   fillGeometry(path,{type:'Sphere'},sea,'#729c9e77');fillGeometry(path,graticule,null,'#b3c6c118',.6);
-   fillGeometry(path,land,'#3a5653','#63807c55',.5);
-   countries.forEach(c=>{const f=world.find(x=>Number(x.id)===Number(c.id));if(f)fillGeometry(path,f,'#b7a779','#ead6a999',.75)});
-   fillGeometry(path,borders,null,'#b1c7bb35',.5);
-   const shade=ctx.createRadialGradient(width*.35,height*.26,scale*.1,width/2,height/2,scale);shade.addColorStop(0,'#ffffff09');shade.addColorStop(.65,'#00000000');shade.addColorStop(1,'#00101870');fillGeometry(path,{type:'Sphere'},shade);
-   data.cities.forEach(city=>{if(!pointVisible(city.coordinates))return;const p=projection(city.coordinates);ctx.beginPath();ctx.arc(p[0],p[1],2.4*unit,0,Math.PI*2);ctx.fillStyle='#f4ddb0';ctx.shadowColor='#f4ddb0';ctx.shadowBlur=7;ctx.fill();ctx.shadowBlur=0});
+   ctx.save();ctx.beginPath();ctx.arc(width/2,height/2,scale+2,0,2*Math.PI);ctx.shadowColor='#16151424';ctx.shadowBlur=18*unit;ctx.strokeStyle=palette.rim;ctx.lineWidth=1.2*unit;ctx.stroke();ctx.restore();
+   const sea=ctx.createRadialGradient(width*.38,height*.30,scale*.12,width/2,height/2,scale);sea.addColorStop(0,palette.seaLight);sea.addColorStop(.7,palette.sea);sea.addColorStop(1,palette.seaDark);
+   fillGeometry(path,{type:'Sphere'},sea,palette.rim);fillGeometry(path,graticule,null,palette.grid,.6);
+   fillGeometry(path,land,palette.land,palette.boundary,.5);
+   countries.forEach(c=>{const f=world.find(x=>Number(x.id)===Number(c.id));if(f)fillGeometry(path,f,palette.visited,palette.boundary,.75)});
+   fillGeometry(path,borders,null,palette.boundary,.5);
+   const shade=ctx.createRadialGradient(width*.35,height*.26,scale*.1,width/2,height/2,scale);shade.addColorStop(0,'#ffffff09');shade.addColorStop(.65,'#00000000');shade.addColorStop(1,'#17151137');fillGeometry(path,{type:'Sphere'},shade);
+   data.cities.forEach(city=>{if(!pointVisible(city.coordinates))return;const p=projection(city.coordinates);ctx.beginPath();ctx.arc(p[0],p[1],2.4*unit,0,Math.PI*2);ctx.fillStyle=palette.spot;ctx.shadowColor=palette.spot;ctx.shadowBlur=3;ctx.fill();ctx.shadowBlur=0});
    canvas.dataset.longitude=rotation[0].toFixed(3);
   }else{
    projection=mapProjection();const selected=countryByCode.get(state.country),cached=buildMapCache(selected);
@@ -206,11 +217,11 @@
    ctx.beginPath();ctx.rect(centerX-Math.PI,-Math.PI,2*Math.PI,2*Math.PI);ctx.clip();
    for(const shift of [-2*Math.PI,0,2*Math.PI]){
     const halfWidth=Math.min(Math.PI,width/(2*camera.scale));if(shift+Math.PI<=centerX-halfWidth||shift-Math.PI>=centerX+halfWidth)continue;
-    ctx.save();ctx.translate(shift,0);fillCached(cached.grid,null,'#abc5bd13',.6);
-    cached.countries.forEach(f=>{const visited=countries.some(c=>Number(c.id)===f.id),active=selected&&Number(selected.id)===f.id;fillCached(f.shape,active?'#77846b':visited?'#6e765d':'#29413e','#849f9350',.65)});
+    ctx.save();ctx.translate(shift,0);fillCached(cached.grid,null,palette.grid,.6);
+    cached.countries.forEach(f=>{const visited=countries.some(c=>Number(c.id)===f.id),active=selected&&Number(selected.id)===f.id;fillCached(f.shape,active?palette.active:visited?palette.visited:palette.land,palette.boundary,.65)});
     if(state.country&&selected?.hierarchy){
     const visited=visitedRegions(state.country);
-     cached.regions.forEach(f=>fillCached(f.shape,f.id===state.region?'#b5a373':visited.includes(f.id)?'#949578':'#415a50','#bed0b275',.75));
+     cached.regions.forEach(f=>fillCached(f.shape,f.id===state.region?palette.active:visited.includes(f.id)?palette.visited:palette.land,palette.boundary,.75));
     }ctx.restore();
    }
    ctx.restore();
@@ -411,5 +422,7 @@
  const loader=new IntersectionObserver(entries=>{if(entries[0].isIntersecting){init();loader.disconnect()}},{rootMargin:'400px'});loader.observe(section);
  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(frame);frame=0}else{lastTime=0;requestFrame()}});
  reduce.addEventListener('change',()=>{renderUI();requestFrame()});new MutationObserver(renderUI).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ // A paused globe or flat map has no pending animation frame.
+ new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
  renderUI();
 })();

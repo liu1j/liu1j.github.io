@@ -6,9 +6,9 @@
 Downloaded 2026-09-17 and served locally; no visitor requests to icon CDNs.
 
 - Python, C++, R, Java, JavaScript, MATLAB: https://github.com/devicons/devicon/tree/master/icons (MIT; LICENSE-devicon.txt).
-- Excel, PowerPoint, Word: https://github.com/simple-icons/simple-icons/tree/11.15.0/icons (CC0; LICENSE-simple-icons.txt). Identifying colors applied with CSS filters.
+- Excel, PowerPoint, Word: https://github.com/simple-icons/simple-icons/tree/11.15.0/icons (CC0; LICENSE-simple-icons.txt). Local SVG fills use green, orange and blue respectively.
 - Database (generic SQL), camera, clapperboard, languages: https://github.com/lucide-icons/lucide/tree/main/icons (ISC / MIT; LICENSE-lucide.txt). Language badges distinguish Mandarin and English; languages are not represented by national flags.
 - Wind: official website https://www.wind.com.cn/portal/zh/Home/ references https://www.wind.com.cn/portal/common/img/logo-red.png in its og:image. Brand mark belongs to Wind; included only to identify the listed tool, not endorsement.
-- Toolbox: original code-native SVG, with animated lid and muted metallic gradients; no third-party raster artwork.
+- The Lucide icons use colored strokes and fills. The animated folder is an original SVG with a warm amber gradient.
 
 Brand marks remain the property of their respective owners. Icon-library licenses do not grant trademark endorsement rights.
